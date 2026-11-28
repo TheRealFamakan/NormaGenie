@@ -1,0 +1,24 @@
+Votre mission, si vous l'acceptez, est de mobiliser des outils d'intelligence artificielle comme ChatGPT ou Claude, ainsi que vos competences en
+développement HTML, pour concevoir une petite application qui permettra de :
+
+. Classer les normes par domaine : béton, granulats, géotechnique, routes, essais de laboratoire, etc.
+. Retrouver rapidement une norme grâce à un moteur de recherche.
+· Comprendre l'essentiel de chaque norme à travers des fiches pédagogiques simplifiées.
+· Présenter les équipements, les modes opératoires et les critères de conformité des essais.
+· Intégrer des illustrations, des exemples pratiques, des quiz et des petits défis techniques.
+. Proposer éventuellement un assistant IA capable de répondre aux questions en s'appuyant sur les normes disponibles.
+
+Pourquoi ce projet ?
+
+Parce qu'en genie civil, connaître les normes n'est pas une option. Un futur ingenieur doit savoir ou trouver une exigence, comment l'interpréter et
+surtout comment l'appliquer sur le terrain ou au laboratoire.
+
+Je constate malheureusement que les normes sont souvent sous-estimées et rarement consultées par les étudiants. Essayons donc de changer
+cette habitude.
+
+Ne cherchez pas à réaliser quelque chose de compliqué dès le départ. Soyez créatifs, expérimentez, testez les outils IA et proposez des
+fonctionnalites originales.
+
+L'objectif est simple : faire en sorte que consulter une norme devienne aussi facile et intéressant que naviguer sur une application.
+
+À vous de jouer.

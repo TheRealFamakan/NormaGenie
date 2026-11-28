@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NormaGenie - Normes Marocaines du Genie Civil</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --primary-dark: #0e2f44;
+            --accent: #e67e22;
+            --accent-light: #f39c12;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --border: #dce1e6;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 6px 20px rgba(0,0,0,0.12);
+            --radius: 10px;
+            --transition: 0.25s ease;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            cursor: pointer;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: -1px;
+        }
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .logo-text small {
+            font-size: 11px;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+        .header-stats {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .header-stats span { font-weight: 600; color: var(--accent-light); }
+
+        /* ===== SEARCH BAR ===== */
+        .search-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px 14px;
+        }
+        .search-bar {
+            position: relative;
+            max-width: 600px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 16px 10px 42px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            outline: none;
+            transition: var(--transition);
+        }
+        .search-bar input::placeholder { color: rgba(255,255,255,0.6); }
+        .search-bar input:focus { background: rgba(255,255,255,0.25); }
+        .search-bar .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .search-results-count {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== NAV TABS ===== */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 0 30px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            padding: 8px 18px;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .nav-tab:hover { color: white; background: rgba(255,255,255,0.08); }
+        .nav-tab.active {
+            color: white;
+            border-bottom-color: var(--accent);
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-tab .tab-count {
+            background: rgba(255,255,255,0.2);
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 6px;
+        }
+        .nav-tab.active .tab-count { background: var(--accent); }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px 30px;
+        }
+
+        /* ===== HOME / ACCUEIL ===== */
+        .hero {
+            text-align: center;
+            padding: 50px 20px 40px;
+        }
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        .hero p {
+            font-size: 16px;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+        .domain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .domain-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-light);
+            text-align: left;
+        }
+        .domain-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-left-color: var(--accent);
+        }
+        .domain-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .domain-card .domain-count {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .domain-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ===== NORMS LIST VIEW ===== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .section-header h2 {
+            font-size: 22px;
+            color: var(--primary);
+        }
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .breadcrumb a {
+            color: var(--primary-light);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .view-toggle {
+            display: flex;
+            gap: 4px;
+        }
+        .view-toggle button {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .view-toggle button:first-child { border-radius: 6px 0 0 6px; }
+        .view-toggle button:last-child { border-radius: 0 6px 6px 0; }
+        .view-toggle button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Cards view */
+        .norms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+        .norm-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .norm-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .norm-card .norm-ref {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+        .norm-card .norm-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .norm-card .norm-domain-tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #eaf2f8;
+            color: var(--primary-light);
+        }
+
+        /* Table view */
+        .norms-table {
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-collapse: collapse;
+        }
+        .norms-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .norms-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .norms-table tr:hover td { background: #f8f9fa; }
+        .norms-table tr { cursor: pointer; }
+        .norms-table .ref-cell {
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Consolas', 'Courier New', monospace;
+            white-space: nowrap;
+        }
+
+        .norms-grid.hidden, .norms-table-wrapper.hidden { display: none; }
+
+        /* ===== NORM DETAIL / FICHE ===== */
+        .fiche-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .fiche-overlay.active { opacity: 1; pointer-events: all; }
+        .fiche-modal {
+            background: white;
+            border-radius: 14px;
+            max-width: 850px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .fiche-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 28px 32px;
+            border-radius: 14px 14px 0 0;
+            position: relative;
+        }
+        .fiche-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .fiche-close:hover { background: rgba(255,255,255,0.3); }
+        .fiche-header .fiche-ref {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-light);
+            margin-bottom: 4px;
+            font-family: 'Consolas', monospace;
+        }
+        .fiche-header h2 { font-size: 22px; margin-bottom: 6px; }
+        .fiche-header .fiche-domain {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        .fiche-body { padding: 28px 32px; }
+        .fiche-section {
+            margin-bottom: 24px;
+        }
+        .fiche-section h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #eaf2f8;
+        }
+        .fiche-section p, .fiche-section li {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .fiche-section ul {
+            padding-left: 20px;
+        }
+        .fiche-section li { margin-bottom: 4px; }
+        .fiche-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .fiche-btn:hover { background: var(--primary-light); }
+        .fiche-btn.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .fiche-btn.secondary:hover { background: #eaf2f8; }
+        .fiche-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .quiz-progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+        .quiz-progress-text { font-size: 13px; font-weight: 600; color: var(--text-light); white-space: nowrap; }
+        .quiz-question {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .quiz-domain-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #eaf2f8;
+            color: var(--primary-light);
+            margin-bottom: 14px;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+            background: white;
+            text-align: left;
+            font-family: inherit;
+            line-height: 1.4;
+        }
+        .quiz-option:hover { border-color: var(--primary-light); background: #f8fbfe; }
+        .quiz-option.correct { border-color: var(--success); background: #eafaf1; color: var(--success); font-weight: 600; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fdedec; color: var(--danger); }
+        .quiz-option.disabled { pointer-events: none; }
+        .quiz-explanation {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: #fef9e7;
+            border-radius: 8px;
+            font-size: 13px;
+            border-left: 4px solid var(--accent);
+            line-height: 1.6;
+        }
+        .quiz-next {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .quiz-score {
+            text-align: center;
+            padding: 40px;
+        }
+        .quiz-score h2 { font-size: 28px; color: var(--primary); margin-bottom: 10px; }
+        .quiz-score .score-number { font-size: 64px; font-weight: 800; color: var(--accent); }
+        .quiz-score p { font-size: 15px; color: var(--text-light); margin-top: 10px; }
+        .quiz-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .quiz-filter button {
+            padding: 6px 16px;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .quiz-filter button.active, .quiz-filter button:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== PAGES VISIBILITY ===== */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
+        .empty-state p { font-size: 14px; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-size: 13px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+        .footer a { color: var(--primary-light); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-top { padding: 10px 16px; }
+            .header-stats { display: none; }
+            .search-container, .main { padding-left: 16px; padding-right: 16px; }
+            .nav-tabs { padding: 0 16px; }
+            .hero h2 { font-size: 24px; }
+            .domain-grid { grid-template-columns: 1fr; }
+            .norms-grid { grid-template-columns: 1fr; }
+            .fiche-modal { margin: 10px; }
+            .fiche-header, .fiche-body { padding: 20px; }
+            .logo-text small { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="header-top">
+        <div class="logo" onclick="showPage('accueil')">
+            <div class="logo-icon">NG</div>
+            <div class="logo-text">
+                <h1>NormaGenie</h1>
+                <small>Normes Marocaines du Genie Civil</small>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div>Normes classees : <span id="totalClassified">0</span></div>
+            <div>Domaines : <span>6</span></div>
+        </div>
+    </div>
+    <div class="search-container">
+        <div class="search-bar">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Rechercher une norme par reference, titre, domaine..." oninput="handleSearch(this.value)">
+            <span class="search-results-count" id="searchCount"></span>
+        </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" onclick="showPage('accueil')">Accueil</button>
+        <button class="nav-tab" onclick="showPage('beton')">Beton <span class="tab-count" id="countBeton">0</span></button>
+        <button class="nav-tab" onclick="showPage('enrobes')">Enrobes <span class="tab-count" id="countEnrobes">0</span></button>
+        <button class="nav-tab" onclick="showPage('granulats')">Granulats <span class="tab-count" id="countGranulats">0</span></button>
+        <button class="nav-tab" onclick="showPage('liants')">Liants & Bitumes <span class="tab-count" id="countLiants">0</span></button>
+        <button class="nav-tab" onclick="showPage('sols')">Sols <span class="tab-count" id="countSols">0</span></button>
+        <button class="nav-tab" onclick="showPage('autres')">Non classees <span class="tab-count" id="countAutres">0</span></button>
+        <button class="nav-tab" onclick="showPage('quiz')">Quiz</button>
+    </nav>
+</header>
+
+<!-- ===== FICHE DETAIL OVERLAY ===== -->
+<div class="fiche-overlay" id="ficheOverlay" onclick="closeFicheOutside(event)">
+    <div class="fiche-modal" id="ficheModal">
+        <div class="fiche-header">
+            <button class="fiche-close" onclick="closeFiche()">&times;</button>
+            <div class="fiche-ref" id="ficheRef"></div>
+            <h2 id="ficheTitle"></h2>
+            <div class="fiche-domain" id="ficheDomain"></div>
+        </div>
+        <div class="fiche-body" id="ficheBody"></div>
+    </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+    <!-- ACCUEIL -->
+    <div class="page active" id="page-accueil">
+        <div class="hero">
+            <h2>Bienvenue sur NormaGenie</h2>
+            <p>Explorez les normes marocaines du genie civil de maniere simple et pedagogique. Classement par domaine, fiches detaillees, et quiz pour tester vos connaissances.</p>
+        </div>
+        <div class="domain-grid" id="domainGrid"></div>
+    </div>
+
+    <!-- DOMAIN PAGES -->
+    <div class="page" id="page-beton">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Beton</div>
+                <h2>Normes Beton</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('beton','cards',this)">Cartes</button>
+                <button onclick="toggleView('beton','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-beton"></div>
+        <div class="norms-table-wrapper hidden" id="table-beton"></div>
+    </div>
+
+    <div class="page" id="page-enrobes">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Enrobes</div>
+                <h2>Normes Enrobes</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('enrobes','cards',this)">Cartes</button>
+                <button onclick="toggleView('enrobes','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-enrobes"></div>
+        <div class="norms-table-wrapper hidden" id="table-enrobes"></div>
+    </div>
+
+    <div class="page" id="page-granulats">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Granulats</div>
+                <h2>Normes Granulats</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('granulats','cards',this)">Cartes</button>
+                <button onclick="toggleView('granulats','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-granulats"></div>
+        <div class="norms-table-wrapper hidden" id="table-granulats"></div>
+    </div>
+
+    <div class="page" id="page-liants">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Liants & Bitumes</div>
+                <h2>Normes Liants et Bitumes</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('liants','cards',this)">Cartes</button>
+                <button onclick="toggleView('liants','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-liants"></div>
+        <div class="norms-table-wrapper hidden" id="table-liants"></div>
+    </div>
+
+    <div class="page" id="page-sols">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Sols</div>
+                <h2>Normes Sols</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('sols','cards',this)">Cartes</button>
+                <button onclick="toggleView('sols','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-sols"></div>
+        <div class="norms-table-wrapper hidden" id="table-sols"></div>
+    </div>
+
+    <div class="page" id="page-autres">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Non classees</div>
+                <h2>Normes Marocaines Non classees</h2>
+            </div>
+            <div class="view-toggle">
+                <button class="active" onclick="toggleView('autres','cards',this)">Cartes</button>
+                <button onclick="toggleView('autres','table',this)">Tableau</button>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-autres"></div>
+        <div class="norms-table-wrapper hidden" id="table-autres"></div>
+    </div>
+
+    <!-- SEARCH RESULTS PAGE -->
+    <div class="page" id="page-search">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Recherche</div>
+                <h2 id="searchTitle">Resultats de recherche</h2>
+            </div>
+        </div>
+        <div class="norms-grid" id="grid-search"></div>
+        <div class="empty-state" id="searchEmpty" style="display:none;">
+            <h3>Aucun resultat</h3>
+            <p>Essayez avec d'autres mots-cles ou parcourez les domaines ci-dessus.</p>
+        </div>
+    </div>
+
+    <!-- QUIZ PAGE -->
+    <div class="page" id="page-quiz">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Quiz</div>
+                <h2>Testez vos connaissances</h2>
+            </div>
+        </div>
+        <div class="quiz-container">
+            <div class="quiz-filter" id="quizFilter"></div>
+            <div id="quizArea"></div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <p>NormaGenie -- Application pedagogique pour les normes marocaines du genie civil</p>
+    <p style="margin-top:4px;">Projet realise dans le cadre de l'enseignement du genie civil | Doumbia Dramane</p>
+</footer>
+
+<script>
+// ===================================================================
+// DATA : Catalogue complet des normes marocaines
+// ===================================================================
+const NORMS_DATA = [
+    // ===================== BETON =====================
+    { id: "b01", ref: "NM 10.1.008", title: "Beton - Specification, performances, production et conformite", domain: "beton", domainLabel: "Beton", year: "2009", path: "NORMES BETON/NM 10 1 008 (2009).pdf",
+      objectif: "Definir les exigences pour le beton frais et durci, les regles de specification, de fabrication et de controle de conformite.",
+      equipements: ["Centrale a beton", "Moules d'eprouvettes", "Presse de compression", "Cone d'Abrams"],
+      modeOperatoire: "Specification du beton par classes de resistance (C20/25, C25/30, etc.), classes d'exposition (XC, XD, XS, XF, XA), controle de la composition et verification de la conformite par lots.",
+      criteres: "Resistance caracteristique fck a 28 jours. Critere de conformite : moyenne de n resultats >= fck + 1.48*s et chaque resultat >= fck - 4 MPa.",
+      application: "Tout ouvrage en beton : batiments, ponts, tunnels, fondations. Norme de reference pour la commande et la reception du beton."
+    },
+    { id: "b02", ref: "NM 10.1.075", title: "Carottage et essais sur carottes de beton", domain: "beton", domainLabel: "Beton", year: "2008", path: "NORMES BETON/NM 10 1 075 CAROTTAGE 2008.pdf",
+      objectif: "Definir les methodes de prelevement par carottage dans le beton durci et les essais mecaniques sur les eprouvettes obtenues.",
+      equipements: ["Carotteuse a couronne diamantee", "Rectifieuse", "Presse de compression", "Pied a coulisse"],
+      modeOperatoire: "Carottage perpendiculaire a la surface du beton, extraction soignee, rectification des faces, mesure des dimensions et essai de compression.",
+      criteres: "Le rapport longueur/diametre doit etre proche de 2. Correction du resultat selon l'elancement. La resistance sur carotte est generalement 85% de celle sur cylindre moule.",
+      application: "Diagnostic d'ouvrages existants, verification de la resistance in situ, expertise apres sinistre."
+    },
+    { id: "b03", ref: "NM 10.1.003", title: "Beton - Milieux agressifs", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.003 BETON - MILIEUX AGRESSIFS.pdf",
+      objectif: "Definir les classes d'exposition du beton aux milieux agressifs et les dispositions de formulation adaptees.",
+      equipements: ["Kit de mesure de pH", "Appareils de mesure de la teneur en sulfates et chlorures"],
+      modeOperatoire: "Identification de la classe d'exposition (XA1, XA2, XA3), choix du ciment adapte (ES, PM, SR), limitation du rapport E/C, teneur minimale en ciment.",
+      criteres: "Respect des rapports E/C maximaux et teneurs minimales en ciment selon la classe d'exposition. Utilisation de ciments resistants aux sulfates pour XA2 et XA3.",
+      application: "Fondations en contact avec des sols agressifs, ouvrages maritimes, stations d'epuration, ouvrages agricoles."
+    },
+    { id: "b04", ref: "NM 10.1.051", title: "Essai de resistance a la compression sur eprouvettes", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.051 re╠üsistance a╠Ç la compression.pdf",
+      objectif: "Determiner la resistance a la compression du beton durci sur eprouvettes cylindriques ou cubiques.",
+      equipements: ["Presse hydraulique de compression (conforme NM 10.1.070)", "Moules cylindriques 16x32 cm ou cubiques 15 cm", "Rectifieuse ou dispositif de surfacage"],
+      modeOperatoire: "Centrage de l'eprouvette dans la presse, application d'une charge croissante et reguliere (0.6 +/- 0.2 MPa/s), enregistrement de la charge maximale a la rupture.",
+      criteres: "fc = F / Ac en MPa. La resistance est arrondie a 0.1 MPa pres. L'ecart entre les faces doit etre inferieur a 0.5 mm.",
+      application: "Controle de qualite du beton en production, reception de beton sur chantier, etudes de formulation."
+    },
+    { id: "b05", ref: "NM 10.1.060", title: "Echantillonnage du beton frais", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.060 ECHANTILLONAGE BETON FRAIS.pdf",
+      objectif: "Definir les methodes de prelevement representatif du beton frais sur chantier ou en centrale.",
+      equipements: ["Brouette ou seau propre", "Pelle", "Chronometre"],
+      modeOperatoire: "Prelever le beton apres ecoulement de 0.3 m3, homogeneiser les prelevements, remouler dans les 15 minutes suivant le prelevement.",
+      criteres: "Le prelevement doit etre representatif de la gachee. Minimum 1.5 fois le volume necessaire pour les essais prevus.",
+      application: "Prelevement prealable a tout essai sur beton frais (affaissement, air occlus, masse volumique) ou confection d'eprouvettes."
+    },
+    { id: "b06", ref: "NM 10.1.068", title: "Confection et conservation des eprouvettes de beton", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.068 CONFECTION  BETON.pdf",
+      objectif: "Definir les procedures de moulage, compactage et conservation des eprouvettes de beton pour essais mecaniques.",
+      equipements: ["Moules normalises (cylindres 16x32 cm, cubes 15 cm)", "Table vibrante ou aiguille vibrante", "Bac de conservation a 20+/-2 C et HR > 95%"],
+      modeOperatoire: "Remplissage du moule en 2 couches, compactage par vibration ou piquage, arasage, conservation en moule 24h, puis demoulage et cure dans l'eau a 20 C.",
+      criteres: "Temperature de conservation : 20 +/- 2 C. Conservation dans l'eau ou en chambre humide. Identification de chaque eprouvette.",
+      application: "Preparation des eprouvettes pour essais de resistance a la compression, traction, flexion a differentes echeances (7j, 28j, 90j)."
+    },
+    { id: "b07", ref: "NM 10.1.070", title: "Machines d'essai de compression", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.070 MACHINES COMPRESSION.pdf",
+      objectif: "Specifier les exigences pour les machines d'essai de compression utilisees pour le beton durci.",
+      equipements: ["Presse hydraulique", "Systeme d'etalonnage", "Plateaux de compression"],
+      modeOperatoire: "Verification de la classe de precision de la machine (classe 1 ou 2), controle de la planeite des plateaux, verification de la vitesse de mise en charge.",
+      criteres: "Classe 1 : precision de +/- 1%. Planeite des plateaux : ecart < 0.05 mm. Etalonnage annuel obligatoire.",
+      application: "Laboratoires de controle de beton, centrales a beton, chantiers de genie civil."
+    },
+    { id: "b08", ref: "NM 10.1.175", title: "Surfacage des eprouvettes de beton", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.175 SURFACAGE.pdf",
+      objectif: "Definir les methodes de surfacage des faces d'appui des eprouvettes de beton avant essai de compression.",
+      equipements: ["Compose de surfacage (soufre, mortier de soufre)", "Plateau de surfacage", "Niveau a bulle"],
+      modeOperatoire: "Nettoyage de la face, application du compose de surfacage fondu, verification de la planeite et de la perpendicularite.",
+      criteres: "Epaisseur du surfacage : 1.5 a 3 mm. Planeite : ecart maximal de 0.05 mm. Le surfacage ne doit pas modifier la resistance mesuree.",
+      application: "Preparation des eprouvettes cylindriques avant essai de compression lorsque la rectification mecanique n'est pas possible."
+    },
+    { id: "b09", ref: "NM 10.1.177", title: "Mise en place du beton par piquage", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.177 PIQUAGE.pdf",
+      objectif: "Definir la methode de mise en place et de compactage du beton par piquage a la tige.",
+      equipements: ["Tige de piquage normalisee (diametre 16 mm, longueur 600 mm, embout arrondi)"],
+      modeOperatoire: "Remplissage du moule en couches successives, 25 coups de tige par couche repartis uniformement, arasement de la surface.",
+      criteres: "25 coups par couche pour les moules de 150 mm. La tige doit penetrer la couche precedente d'environ 25 mm.",
+      application: "Compactage des eprouvettes de beton pour les betons de consistance plastique (affaissement > 50 mm)."
+    },
+    { id: "b10", ref: "NM 10.1.178", title: "Mise en place du beton par aiguille vibrante", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.178 AIGUILLE VIBR.pdf",
+      objectif: "Definir la methode de mise en place et de compactage du beton par vibration interne a l'aiguille.",
+      equipements: ["Aiguille vibrante (diametre adapte au moule)", "Moules normalises"],
+      modeOperatoire: "Immersion verticale de l'aiguille dans le beton frais, vibration jusqu'a apparition d'un film de laitance en surface, retrait lent de l'aiguille.",
+      criteres: "Duree de vibration adaptee a la consistance. L'aiguille doit penetrer la couche precedente de 25 mm minimum. Pas de segregation visible.",
+      application: "Compactage des eprouvettes de beton pour les betons fermes (affaissement < 50 mm), coffrages de grande hauteur."
+    },
+    { id: "b11", ref: "NM 10.1.353", title: "Eau de gachage pour betons", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10.1.353 eau de gachage.pdf",
+      objectif: "Definir les exigences de qualite de l'eau utilisee pour la fabrication et la cure du beton.",
+      equipements: ["Kit d'analyse chimique de l'eau", "pH-metre", "Conductimetre"],
+      modeOperatoire: "Prelevement d'echantillons d'eau, analyse chimique (chlorures, sulfates, matieres organiques, pH), comparaison avec les valeurs limites.",
+      criteres: "Chlorures < 500 mg/l (beton arme) ou < 1000 mg/l (beton non arme). Sulfates < 2000 mg/l. pH entre 4 et 12. Matieres en suspension < 2 g/l.",
+      application: "Validation de l'eau de gachage pour la fabrication du beton, en particulier pour les eaux non potables ou les eaux recyclees."
+    },
+    { id: "b12", ref: "NM 10.1.050", title: "Essai de resistance a la flexion", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10[1].1.050 RESISTANCES A LA FLEXION.pdf",
+      objectif: "Determiner la resistance a la flexion du beton durci sur eprouvettes prismatiques.",
+      equipements: ["Presse de flexion avec dispositif de chargement en 2 points", "Eprouvettes prismatiques 7x7x28 cm ou 10x10x40 cm", "Dispositif de mesure de fleche"],
+      modeOperatoire: "Mise en place de l'eprouvette sur deux appuis, application de la charge en deux points symetriques au tiers de la portee, mesure de la charge de rupture.",
+      criteres: "fcf = F*L / (b*h^2) en MPa. Generalement fcf vaut 1/6 a 1/10 de fc (resistance en compression).",
+      application: "Dimensionnement des dalles, des chaussees en beton, des pistes aeroportuaires."
+    },
+    { id: "b13", ref: "NM 10.1.124", title: "Vitesse de propagation du son dans le beton", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM 10[1].1.124 PROPAGATION DU SON.pdf",
+      objectif: "Evaluer l'homogeneite et la qualite du beton in situ par mesure de la vitesse de propagation des ultrasons.",
+      equipements: ["Appareil a ultrasons (frequence 54 kHz)", "Transducteurs emetteur et recepteur", "Gel de couplage"],
+      modeOperatoire: "Application des transducteurs sur les faces opposees de l'element (mesure directe), ou sur la meme face (mesure indirecte), lecture du temps de propagation.",
+      criteres: "V > 4500 m/s : excellent beton. V = 3500-4500 m/s : bon beton. V = 3000-3500 m/s : beton moyen. V < 3000 m/s : beton de mauvaise qualite ou fissure.",
+      application: "Diagnostic d'ouvrages, detection de fissures internes, estimation de la resistance du beton sans destruction."
+    },
+    { id: "b14", ref: "NM 10.1.052", title: "Essai de fendage (traction indirecte)", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM.10.1.052 FENDAGE.pdf",
+      objectif: "Determiner la resistance a la traction du beton par l'essai de fendage (essai bresilien).",
+      equipements: ["Presse de compression", "Bandes de chargement en contreplaque (epaisseur 4 mm, largeur 15 mm)", "Eprouvettes cylindriques"],
+      modeOperatoire: "Placement de l'eprouvette horizontale entre deux bandes de chargement, application d'une charge de compression diametrale a vitesse constante jusqu'a rupture.",
+      criteres: "ft = 2F / (pi*d*L) en MPa. La resistance en traction par fendage est environ 10% superieure a la traction directe.",
+      application: "Estimation de la resistance a la traction du beton, utile pour le dimensionnement au cisaillement et la fissuration."
+    },
+    { id: "b15", ref: "NM 10.1.061", title: "Essai d'affaissement au cone d'Abrams", domain: "beton", domainLabel: "Beton", year: "", path: "NORMES BETON/NM.10.1.061AFFAISSEMENT.pdf",
+      objectif: "Mesurer la consistance (ouvrabilite) du beton frais par l'essai d'affaissement au cone d'Abrams.",
+      equipements: ["Cone d'Abrams (dimensions normalisees : base 200 mm, sommet 100 mm, hauteur 300 mm)", "Tige de piquage", "Plaque de base", "Regle de mesure"],
+      modeOperatoire: "Remplissage du cone en 3 couches de 25 coups chacune, arasement, soulevement vertical du moule, mesure de l'affaissement de la partie superieure.",
+      criteres: "S1 (ferme) : 10-40 mm. S2 (plastique) : 50-90 mm. S3 (tres plastique) : 100-150 mm. S4 (fluide) : 160-210 mm. S5 (autoplacant) : >= 220 mm.",
+      application: "Controle de reception du beton sur chantier, verification de la conformite de la consistance commandee."
+    },
+
+    // ===================== ENROBES =====================
+    { id: "e01", ref: "NM 13.1.006", title: "Masse volumique des enrobes par pesee hydrostatique", domain: "enrobes", domainLabel: "Enrobes", year: "1997", path: "NORMES ENROBES/NM 13 1 006 masse volumique EB par pese╠üe hydrostatique 1997.pdf",
+      objectif: "Determiner la masse volumique apparente des eprouvettes d'enrobe bitumineux par pesee hydrostatique.",
+      equipements: ["Balance hydrostatique (precision 0.1 g)", "Bac d'eau a temperature controlee", "Panier immerge"],
+      modeOperatoire: "Pesee de l'eprouvette a sec (M1), pesee dans l'eau (M2), calcul de la MVA = M1 / (M1 - M2) x masse volumique de l'eau.",
+      criteres: "La temperature de l'eau doit etre de 25 +/- 1 C. La MVA sert au calcul du pourcentage de vides et a la compacite.",
+      application: "Controle de la compacite des enrobes en laboratoire et sur carottes de chaussee."
+    },
+    { id: "e02", ref: "NM 13.1.034", title: "Essai Marshall", domain: "enrobes", domainLabel: "Enrobes", year: "2001", path: "NORMES ENROBES/NM 13 1 034 2001 marshall.pdf",
+      objectif: "Determiner la stabilite et le fluage d'un enrobe bitumineux par l'essai Marshall.",
+      equipements: ["Presse Marshall", "Moule de compactage (101.6 mm de diametre)", "Dame de compactage Marshall (75 coups par face)", "Bain-marie a 60 C"],
+      modeOperatoire: "Fabrication d'eprouvettes par compactage a 75 coups par face, immersion a 60 C pendant 30-40 min, compression diametrale a 50.8 mm/min, mesure de la stabilite (kN) et du fluage (mm).",
+      criteres: "Stabilite minimale : 8 kN pour couche de roulement. Fluage : 2 a 4 mm. Rapport S/F (quotient Marshall) a evaluer.",
+      application: "Formulation des enrobes bitumineux selon la methode Marshall, verification de la tenue mecanique a chaud."
+    },
+    { id: "e03", ref: "NM 13.1.035", title: "Essai Duriez a froid", domain: "enrobes", domainLabel: "Enrobes", year: "2001", path: "NORMES ENROBES/NM 13 1 035-2001 Duriez a╠Ç froid.pdf",
+      objectif: "Evaluer la tenue a l'eau des enrobes bitumineux par l'essai Duriez a froid.",
+      equipements: ["Presse statique (double effet)", "Moules cylindriques (80 mm ou 120 mm)", "Enceinte climatique a 18 C", "Bac d'immersion a 18 C"],
+      modeOperatoire: "Compactage statique d'eprouvettes, conservation 7 jours a l'air (18 C), 7 jours immergees dans l'eau (18 C), ecrasement en compression simple, calcul du rapport r/R.",
+      criteres: "r/R >= 0.70 (rapport immersion/non-immersion). Un rapport inferieur indique une mauvaise tenue a l'eau (decollement du liant).",
+      application: "Validation de la compatibilite granulat/bitume, controle de la sensibilite a l'eau des enrobes."
+    },
+    { id: "e04", ref: "NM 13.1.045", title: "Fabrication d'un enrobe bitumineux au laboratoire", domain: "enrobes", domainLabel: "Enrobes", year: "2005", path: "NORMES ENROBES/NM 13 1 045 2005 fabrication d'un EB au labo.pdf",
+      objectif: "Definir la procedure de fabrication d'un melange bitumineux en laboratoire pour les essais de formulation.",
+      equipements: ["Malaxeur de laboratoire", "Etuves de chauffage (granulats et bitume)", "Thermometre", "Balance (precision 0.1 g)"],
+      modeOperatoire: "Chauffage des granulats et du bitume aux temperatures de malaxage, introduction des granulats dans le malaxeur, ajout du bitume, malaxage jusqu'a enrobage complet.",
+      criteres: "Temperature de malaxage selon le grade du bitume. Duree de malaxage : 2 a 3 minutes. Verification visuelle de l'enrobage complet.",
+      application: "Preparation des melanges pour essais Marshall, Duriez, PCG, determination des performances mecaniques de la formule."
+    },
+    { id: "e05", ref: "NM 13.1.046", title: "Essai Duriez sur melanges hydrocarbones", domain: "enrobes", domainLabel: "Enrobes", year: "2005", path: "NORMES ENROBES/NM 13 1 046-2005 DURIEZ.pdf",
+      objectif: "Determiner la resistance a la compression et la tenue a l'eau des melanges hydrocarbones a chaud.",
+      equipements: ["Presse hydraulique", "Moules cylindriques", "Bain thermostate", "Enceinte de conservation"],
+      modeOperatoire: "Compactage par compression statique double effet, conservation a l'air et en immersion, ecrasement en compression simple, calcul du rapport r/R.",
+      criteres: "Resistance minimale R en compression simple. Rapport r/R >= 0.70 pour les enrobes courants, >= 0.75 pour les enrobes a module eleve.",
+      application: "Etude de formulation des enrobes a chaud, validation de la tenue a l'eau."
+    },
+    { id: "e06", ref: "NM 13.1.212", title: "Terminologie des enrobes bitumineux", domain: "enrobes", domainLabel: "Enrobes", year: "2008", path: "NORMES ENROBES/NM 13 1 212 TERMINOLOGIE 2008.pdf",
+      objectif: "Definir les termes et definitions utilises dans le domaine des enrobes et revetements bitumineux.",
+      equipements: [],
+      modeOperatoire: "Document de reference terminologique : definitions des types d'enrobes, des constituants, des essais et des ouvrages routiers.",
+      criteres: "Norme de vocabulaire, pas de criteres de conformite numeriques.",
+      application: "Reference pour la redaction de specifications, cahiers des charges, rapports d'essais relatifs aux enrobes."
+    },
+    { id: "e07", ref: "NM 13.1.253", title: "Pourcentage des vides des planches d'essai", domain: "enrobes", domainLabel: "Enrobes", year: "2009", path: "NORMES ENROBES/NM 13 1 253 % DES VIDES DES PLANCHES 2009.pdf",
+      objectif: "Determiner le pourcentage de vides des enrobes mis en oeuvre sur planche d'essai ou sur chaussee.",
+      equipements: ["Carotteuse", "Balance hydrostatique", "Pycnometre ou methode gamma-densimetrique"],
+      modeOperatoire: "Carottage de la planche, mesure de la MVA sur carottes, calcul des vides = (MVR - MVA) / MVR x 100.",
+      criteres: "Vides cibles selon le type d'enrobe : BB 0/10 : 4-7%. GB : 6-11%. EME : 3-6%.",
+      application: "Validation de la mise en oeuvre des enrobes, controle de la compacite atteinte sur chantier."
+    },
+    { id: "e08", ref: "NM 13.1.040", title: "Essai a la presse a cisaillement giratoire (PCG)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NM 13.1.040-PCG.pdf",
+      objectif: "Evaluer l'aptitude au compactage des enrobes bitumineux par la presse a cisaillement giratoire.",
+      equipements: ["Presse a cisaillement giratoire (PCG)", "Moule de 150 mm de diametre", "Systeme de mesure de hauteur"],
+      modeOperatoire: "Introduction du melange dans le moule, application d'une pression de 600 kPa avec un angle de giration de 1 degre a 30 tr/min, mesure de la hauteur a chaque giration.",
+      criteres: "Vides a 10 girations (V10) > 11%. Vides a 60 girations (V60) : 5-10%. Vides a 80 girations (V80) : 4-8%. Vides a 200 girations (V200) > valeur minimale.",
+      application: "Methode francaise de formulation des enrobes, complementaire ou alternative a l'essai Marshall."
+    },
+    { id: "e09", ref: "PNM 03.4.060", title: "Essai d'ornierage", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/PNM 03.4.060 essai ornie╠ürage.pdf",
+      objectif: "Evaluer la resistance a l'ornierage des enrobes bitumineux par un essai de roulement.",
+      equipements: ["Orniereur (simulateur de trafic)", "Plaques d'enrobe compactees (500x180x50 mm ou 100 mm)", "Dispositif de mesure de profondeur d'orniere"],
+      modeOperatoire: "Compactage de plaques au compacteur de plaques, soumission a 30 000 cycles de roulement a 60 C, mesure de la profondeur d'orniere en pourcentage de l'epaisseur.",
+      criteres: "Orniere a 30 000 cycles < 5% pour BBSG, < 7.5% pour BBM, < 10% pour BB ordinaire.",
+      application: "Validation de la formule d'enrobe vis-a-vis de l'ornierage, dimensionnement des couches de roulement."
+    },
+    { id: "e10", ref: "PNM 03.4.061", title: "Essai de fatigue sur enrobes bitumineux", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/PNM 03.4.061 essai fatigue BB.pdf",
+      objectif: "Determiner la resistance a la fatigue des enrobes bitumineux par essai de flexion en deformation controlee.",
+      equipements: ["Machine de fatigue par flexion 2 points (eprouvettes trapezoidales)", "Enceinte thermostatique a 10 C et 25 Hz"],
+      modeOperatoire: "Sollicitation d'eprouvettes trapezoidales en flexion alternee sinusoidale a 10 C et 25 Hz, determination de la deformation epsilon-6 pour 10^6 cycles.",
+      criteres: "epsilon-6 (deformation a 10^6 cycles) : > 100 microdef pour EME, > 80 microdef pour BBSG.",
+      application: "Dimensionnement des chaussees, evaluation de la duree de vie des couches de base et de liaison."
+    },
+    { id: "e11", ref: "PNM 03.4.062", title: "Module de rigidite des enrobes bitumineux", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/PNM 03.4.062 Module de rigidite╠ü BB.pdf",
+      objectif: "Determiner le module de rigidite (module complexe) des enrobes bitumineux.",
+      equipements: ["Dispositif de mesure du module complexe (flexion 2 points ou traction directe)", "Enceinte thermostatique"],
+      modeOperatoire: "Mesure du module a differentes temperatures (de -10 C a 40 C) et frequences (1 a 30 Hz), tracage des isothermes et de la courbe maitresse.",
+      criteres: "Module a 15 C et 10 Hz : BBSG > 5500 MPa, EME > 14000 MPa, GB > 9000 MPa.",
+      application: "Dimensionnement des structures de chaussees, classification des enrobes selon leur rigidite."
+    },
+    // ENROBES - PRODUITS
+    { id: "e12", ref: "NM 13.1.062", title: "Assises de chaussees - Methodologie d'etude en laboratoire", domain: "enrobes", domainLabel: "Enrobes", year: "2007", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 062 2007 Assises de chausse╠ües - Me╠üthodologie dÔÇÖe╠ütude en laboratoire des mate╠üriaux.pdf",
+      objectif: "Definir la methodologie d'etude en laboratoire des materiaux pour assises de chaussees traitees ou non traitees.",
+      equipements: ["Equipements d'essais geotechniques et routiers du laboratoire"],
+      modeOperatoire: "Etude granulometrique, essais Proctor, determination des performances mecaniques (IPI, CBR, Rt, E), optimisation de la formule.",
+      criteres: "Selon le type de materiau (GNT, grave-ciment, grave-bitume) et la classe visee.",
+      application: "Conception des couches d'assise de chaussee (fondation et base)."
+    },
+    { id: "e13", ref: "NM 13.1.063", title: "Assises de chaussees - Execution et constituants", domain: "enrobes", domainLabel: "Enrobes", year: "2007", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 063 2007 Assises de chausse╠ües ÔÇô Exe╠ücution des corps de chausse╠ües ÔÇô Constituants ÔÇô.pdf",
+      objectif: "Specifier les regles d'execution des corps de chaussees et les exigences sur les constituants.",
+      equipements: ["Finisseur", "Compacteurs (pneus, vibrant)", "Laboratoire de chantier"],
+      modeOperatoire: "Approvisionnement des materiaux, mise en oeuvre, compactage, controle de la compacite et de l'epaisseur.",
+      criteres: "Compacite relative au Proctor ou a la PCG. Epaisseur conforme au projet +/- tolerances.",
+      application: "Travaux de construction et de renforcement de chaussees."
+    },
+    { id: "e14", ref: "NM 13.1.065", title: "Grave emulsion", domain: "enrobes", domainLabel: "Enrobes", year: "2007", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 065 2007- Grave e╠ümulsion.pdf",
+      objectif: "Definir les specifications des graves-emulsion pour les couches d'assise de chaussees.",
+      equipements: ["Malaxeur", "Moule Duriez ou PCG", "Presse de compression"],
+      modeOperatoire: "Melange de granulats avec une emulsion de bitume a froid, compactage, cure, essais de performances mecaniques.",
+      criteres: "Resistance en compression Duriez : R >= valeur minimale selon classe. Rapport r/R >= 0.60.",
+      application: "Couches de base et de fondation de chaussees a faible ou moyen trafic, techniques a froid."
+    },
+    { id: "e15", ref: "NM 13.1.200", title: "Enrobe a module eleve (EME)", domain: "enrobes", domainLabel: "Enrobes", year: "2008", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 200 EME 2008.pdf",
+      objectif: "Specifier les enrobes a module eleve pour couches d'assise de chaussees a fort trafic.",
+      equipements: ["PCG", "Orniereur", "Machine de fatigue", "Dispositif de mesure du module"],
+      modeOperatoire: "Formulation avec bitume dur (10/20 ou 15/25), compactage PCG, essais de module, fatigue et ornierage.",
+      criteres: "Module a 15 C et 10 Hz >= 14000 MPa. epsilon-6 >= 100 microdef. Ornierage a 30 000 cycles < 7.5%.",
+      application: "Couches de base et de liaison pour autoroutes et routes a tres fort trafic."
+    },
+    { id: "e16", ref: "NM 13.1.201", title: "Beton bitumineux a module eleve (BBME)", domain: "enrobes", domainLabel: "Enrobes", year: "2008", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 201 BBME 2008.pdf",
+      objectif: "Specifier les betons bitumineux a module eleve pour couches de liaison et de roulement.",
+      equipements: ["PCG", "Orniereur", "Machine de fatigue"],
+      modeOperatoire: "Formulation avec bitume dur, verification au PCG, essais d'ornierage et de fatigue.",
+      criteres: "Module a 15 C et 10 Hz >= 9000 MPa. Ornierage < 5%.",
+      application: "Couches de roulement et de liaison sur routes a fort trafic."
+    },
+    { id: "e17", ref: "NM 13.1.202", title: "Asphaltes coules routiers", domain: "enrobes", domainLabel: "Enrobes", year: "2009", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 202 ASPHALT COULES 2009.pdf",
+      objectif: "Specifier les asphaltes coules pour revetements routiers.",
+      equipements: ["Malaxeur a asphalte", "Essai d'indentation"],
+      modeOperatoire: "Melange d'asphalte naturel ou de bitume avec des granulats fins, coulage a chaud, essais d'indentation et de resistance.",
+      criteres: "Indentation selon classe d'asphalte coule. Epaisseur minimale de mise en oeuvre.",
+      application: "Revetements de trottoirs, parkings, tabliers de ponts, zones pietonnes."
+    },
+    { id: "e18", ref: "NM 13.1.210", title: "Grave bitume", domain: "enrobes", domainLabel: "Enrobes", year: "2008", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 210 GRAVE BITUME  2008.pdf",
+      objectif: "Specifier les graves-bitume pour couches d'assise de chaussees.",
+      equipements: ["PCG", "Presse Duriez", "Dispositif de mesure du module"],
+      modeOperatoire: "Formulation avec bitume 35/50 ou 50/70, compactage PCG, essais Duriez, mesure du module.",
+      criteres: "Module a 15 C et 10 Hz >= 9000 MPa. Duriez r/R >= 0.70.",
+      application: "Couches de base de chaussees a trafic moyen a eleve."
+    },
+    { id: "e19", ref: "NM 13.1.213", title: "Couches de liaison et de roulement", domain: "enrobes", domainLabel: "Enrobes", year: "2008", path: "NORMES ENROBES/NORMES PRODUITS/NM 13 1 213 COUCHE LIAISON ET ROULEMENT 2008.pdf",
+      objectif: "Specifier les enrobes pour couches de liaison et de roulement des chaussees routieres.",
+      equipements: ["PCG", "Orniereur", "Essais de macrotexture"],
+      modeOperatoire: "Selection de la formule d'enrobe adaptee au trafic et au climat, verification au PCG, ornierage, macrotexture.",
+      criteres: "Vides PCG, ornierage et macrotexture selon la classe de trafic et le type d'enrobe.",
+      application: "Couches de surface pour routes, autoroutes et voiries urbaines."
+    },
+    { id: "e20", ref: "NM 13.1.205", title: "Beton bitumineux pour chaussees aeronautiques (BBA)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.205 BBA.pdf",
+      objectif: "Specifier les betons bitumineux pour chaussees aeronautiques.",
+      equipements: ["PCG", "Orniereur", "Essais de texture"],
+      modeOperatoire: "Formulation adaptee aux charges lourdes et lentes des aeronefs, verification de la resistance a l'ornierage et de la macrotexture pour l'adherence.",
+      criteres: "Exigences renforcees en ornierage et macrotexture par rapport aux enrobes routiers.",
+      application: "Pistes, voies de circulation et aires de stationnement des aeroports."
+    },
+    { id: "e21", ref: "NM 13.1.206", title: "Beton bitumineux mince (BBM)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.206 BBM.pdf",
+      objectif: "Specifier les betons bitumineux minces pour couches de roulement.",
+      equipements: ["PCG", "Orniereur"],
+      modeOperatoire: "Formulation avec granularite 0/10 ou 0/14, epaisseur de mise en oeuvre de 3 a 4 cm.",
+      criteres: "Vides PCG, ornierage selon la classe de trafic.",
+      application: "Entretien des chaussees, couches de roulement sur routes a trafic moyen."
+    },
+    { id: "e22", ref: "NM 13.1.207", title: "Beton bitumineux drainant (BBDr)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.207 BBDr.pdf",
+      objectif: "Specifier les betons bitumineux drainants pour l'evacuation des eaux de surface.",
+      equipements: ["Permeametre", "PCG", "Essai Cantabro"],
+      modeOperatoire: "Formulation avec granularite discontinue et forte porosite (20-25% de vides), essais de permeabilite et de resistance a la desagregation.",
+      criteres: "Porosite > 20%. Permeabilite verticale > 1 mm/s. Perte Cantabro < 20%.",
+      application: "Autoroutes et voies rapides pour reduire le bruit de roulement, les projections d'eau et l'aquaplanage."
+    },
+    { id: "e23", ref: "NM 13.1.209", title: "Beton bitumineux tres mince (BBTM)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.209 BBTM.pdf",
+      objectif: "Specifier les betons bitumineux tres minces pour couches de roulement.",
+      equipements: ["PCG", "Orniereur", "Essais de texture"],
+      modeOperatoire: "Formulation avec granularite 0/6 ou 0/10, epaisseur de 2 a 3 cm, mise en oeuvre au finisseur.",
+      criteres: "Vides PCG et ornierage adaptes. Bonne macrotexture pour l'adherence.",
+      application: "Travaux d'entretien, revetement mince sur chaussees en bon etat structurel."
+    },
+    { id: "e24", ref: "NM 13.1.214", title: "Beton bitumineux semi-grenu (BBSG)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.214 BBSG.pdf",
+      objectif: "Specifier les betons bitumineux semi-grenus pour couches de roulement.",
+      equipements: ["PCG", "Orniereur", "Essais mecaniques"],
+      modeOperatoire: "Formulation 0/10 ou 0/14, compactage PCG, verification de l'ornierage, de la tenue a l'eau (Duriez) et du module.",
+      criteres: "Ornierage a 30 000 cycles < 5%. Duriez r/R >= 0.70. Epaisseur standard de 5 a 7 cm.",
+      application: "Type d'enrobe le plus utilise au Maroc pour les couches de roulement sur routes nationales et autoroutes."
+    },
+    { id: "e25", ref: "NM 13.1.216", title: "Beton bitumineux souple (BBS)", domain: "enrobes", domainLabel: "Enrobes", year: "", path: "NORMES ENROBES/NORMES PRODUITS/NM 13.1.216 BBS.pdf",
+      objectif: "Specifier les betons bitumineux souples pour couches de roulement.",
+      equipements: ["PCG", "Orniereur"],
+      modeOperatoire: "Formulation avec un taux de liant eleve, granularite 0/10, epaisseur de 4 a 5 cm.",
+      criteres: "Vides PCG et criteres de Duriez adaptes. Bonne souplesse pour suivre les deformations du support.",
+      application: "Routes a faible trafic, chaussees sur support deformable."
+    },
+
+    // ===================== GRANULATS =====================
+    { id: "g01", ref: "NM 10.1.155", title: "Essai d'aplatissement des granulats", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10 1 155 APLATISSEMENT-2008.pdf",
+      objectif: "Determiner le coefficient d'aplatissement des granulats, indicateur de la forme des grains.",
+      equipements: ["Serie de tamis a barreaux (grilles a fentes)", "Serie de tamis de controle", "Balance (precision 0.1 g)"],
+      modeOperatoire: "Tamisage de chaque fraction granulaire sur le tamis a barreaux correspondant (ouverture = di/1.58), pesee des passants.",
+      criteres: "Coefficient d'aplatissement A = (masse des passants / masse totale) x 100. A < 20% pour les granulats routiers, A < 30% pour les betons.",
+      application: "Controle de la forme des granulats pour betons et enrobes. Des granulats plats reduisent la compacite et la resistance."
+    },
+    { id: "g02", ref: "NM 10.1.283", title: "Equivalent de sable", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10 1 283 EQUIVALENT DE SABLE  2008.pdf",
+      objectif: "Evaluer la proprete des sables en mesurant la proportion d'elements fins argileux.",
+      equipements: ["Eprouvettes graduees", "Solution lavante normalisee", "Agitateur mecanique", "Piston de mesure", "Chronometre"],
+      modeOperatoire: "Remplissage de l'eprouvette de solution lavante, ajout du sable, agitation (90 cycles en 30 s), repos 20 min, mesure de h1 (sable) et h2 (floculat).",
+      criteres: "ES = (h1/h2) x 100. ES > 60 : sable propre pour beton. ES > 50 : acceptable pour enrobes. ES < 30 : sable argileux, impropre.",
+      application: "Selection des sables pour beton et enrobes, controle de qualite en carriere."
+    },
+    { id: "g03", ref: "NM 10.1.700", title: "Analyse granulometrique par tamisage", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10 1 700 GRANULOMETRIE 2008.pdf",
+      objectif: "Determiner la distribution granulometrique des granulats par tamisage sur une serie de tamis normalises.",
+      equipements: ["Serie de tamis normalises (0.063 mm a 80 mm)", "Tamiseuse mecanique", "Balance (precision 0.1 g)", "Etuve a 110 C"],
+      modeOperatoire: "Sechage de l'echantillon a 110 C, pesee, tamisage mecanique pendant au moins 10 minutes, pesee des refus cumules sur chaque tamis.",
+      criteres: "Tracage de la courbe granulometrique. Verification du fuseau de specification selon l'usage (beton, enrobe, assise).",
+      application: "Essai fondamental pour tout materiau granulaire : controle de conformite, formulation de betons et d'enrobes."
+    },
+    { id: "g04", ref: "NM 10.1.706", title: "Essai Los Angeles (LA) - Resistance a la fragmentation", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10 1 706  LA - FRAGMENTATION 2008.pdf",
+      objectif: "Mesurer la resistance a la fragmentation des granulats par chocs dans la machine Los Angeles.",
+      equipements: ["Machine Los Angeles (cylindre rotatif avec charge de boulets)", "Boulets en acier (selon la classe granulaire)", "Tamis de 1.6 mm", "Balance"],
+      modeOperatoire: "Introduction de 5 kg de granulats (fraction 10/14 par exemple) et de la charge de boulets dans le cylindre, 500 tours a 31-33 tr/min, tamisage a 1.6 mm.",
+      criteres: "LA = (masse passant a 1.6 mm / masse initiale) x 100. LA < 25 : tres bon. LA < 30 : bon. LA < 40 : acceptable. LA > 45 : mediocre.",
+      application: "Selection des granulats pour enrobes et betons, qualification des carrieres."
+    },
+    { id: "g05", ref: "NM 10.1.707", title: "Masse volumique en vrac des granulats", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10 1 707 MASSE VOLUMIQUE EN VRAC  2008.pdf",
+      objectif: "Determiner la masse volumique en vrac (apparente) des granulats.",
+      equipements: ["Recipient de volume connu (1 L ou 10 L)", "Balance", "Regle a araser"],
+      modeOperatoire: "Remplissage du recipient par deversement regulier sans tassement, arasement, pesee. MVV = masse / volume.",
+      criteres: "La MVV sert au calcul des quantites a approvisionner et a la conversion masse/volume sur chantier.",
+      application: "Approvisionnement des materiaux, dosage ponderal sur chantier, calcul des volumes de transport."
+    },
+    { id: "g06", ref: "NM 10.1.732", title: "Essai a 10% de fines", domain: "granulats", domainLabel: "Granulats", year: "2009", path: "NORMES GRANULATS/NM 10 1 732 ES A 10% 2009.pdf",
+      objectif: "Determiner la charge necessaire pour produire 10% de fines a partir de granulats (resistance a l'ecrasement).",
+      equipements: ["Presse hydraulique", "Moule cylindrique normalise", "Tamis de controle"],
+      modeOperatoire: "Compactage de l'echantillon dans le moule, application de la charge jusqu'a obtenir 10% de passant au tamis de controle.",
+      criteres: "Plus la charge est elevee, plus le granulat est resistant. Valeur minimale selon les specifications du projet.",
+      application: "Alternative a l'essai Los Angeles pour certains granulats, qualification des materiaux pour assises de chaussees."
+    },
+    { id: "g07", ref: "NM 10.1.137", title: "Preparation des echantillons de granulats", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.137 PREPARATION ECH.pdf",
+      objectif: "Definir les procedures de preparation (echantillonnage, quartage, sechage) des echantillons de granulats pour essais.",
+      equipements: ["Diviseur a rifles (quarteur)", "Pelle", "Etuve a 110 C", "Balance"],
+      modeOperatoire: "Reduction de l'echantillon par quartage ou diviseur a rifles, sechage a l'etuve a 110 +/- 5 C jusqu'a masse constante.",
+      criteres: "La masse de l'echantillon reduit doit etre suffisante pour chaque essai prevu (voir les normes d'essai specifiques).",
+      application: "Etape prealable a tous les essais sur granulats : granulometrie, LA, MDE, ES, etc."
+    },
+    { id: "g08", ref: "NM 10.1.139", title: "Essai Deval", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.139 DEVAL.pdf",
+      objectif: "Mesurer la resistance a l'usure des granulats par frottement dans la machine Deval.",
+      equipements: ["Machine Deval (cylindre rotatif)", "Charge abrasive", "Tamis de 1.6 mm"],
+      modeOperatoire: "Introduction de granulats et de la charge abrasive dans le cylindre, rotation, tamisage a 1.6 mm, pesee de l'usure.",
+      criteres: "Plus le coefficient Deval est faible, plus le granulat est resistant a l'usure.",
+      application: "Qualification des granulats pour routes, en complement de l'essai Los Angeles."
+    },
+    { id: "g09", ref: "NM 10.1.141", title: "Essai au bleu de methylene", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10.1.141.BLEU DE METHYLENE -2008.pdf",
+      objectif: "Determiner la valeur de bleu de methylene (VBS) pour evaluer la nature et la quantite des argiles dans un sable ou un sol.",
+      equipements: ["Agitateur a ailettes", "Burette de solution de bleu de methylene (10 g/L)", "Papier filtre", "Chronometre"],
+      modeOperatoire: "Mise en suspension du materiau, injection progressive de bleu de methylene, test de la tache sur papier filtre toutes les minutes jusqu'a apparition de l'aureole bleue.",
+      criteres: "VBS < 0.2 : sol non argileux. VBS 0.2-2.5 : sol limoneux. VBS 2.5-6 : sol argileux. VBS > 6 : sol tres argileux.",
+      application: "Classification des sols, evaluation de la nocivite des fines des sables, complementaire a l'equivalent de sable."
+    },
+    { id: "g10", ref: "NM 10.1.148", title: "Essai Micro-Deval", domain: "granulats", domainLabel: "Granulats", year: "2008", path: "NORMES GRANULATS/NM 10.1.148 MICRO DEVAL -2008.pdf",
+      objectif: "Determiner la resistance a l'usure par frottement des granulats par l'essai Micro-Deval en presence d'eau.",
+      equipements: ["Machine Micro-Deval (4 cylindres rotatifs)", "Charge abrasive (billes d'acier de 10 mm)", "Tamis de 1.6 mm", "Balance"],
+      modeOperatoire: "Introduction de 500 g de granulats (10/14), 5 kg de billes d'acier et 2.5 L d'eau dans chaque cylindre, rotation a 100 tr/min pendant 2 heures (12 000 tours), tamisage a 1.6 mm.",
+      criteres: "MDE = (masse passant a 1.6 mm / 500) x 100. MDE < 15 : excellent. MDE < 20 : bon. MDE < 25 : moyen. MDE > 30 : mediocre.",
+      application: "Qualification des granulats pour enrobes (resistance a l'attrition par le trafic), souvent associe a l'essai Los Angeles."
+    },
+    { id: "g11", ref: "NM 10.1.149", title: "Masse specifique des sables", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.149 MASSE SPECIF SABLES.pdf",
+      objectif: "Determiner la masse specifique reelle et le coefficient d'absorption d'eau des sables.",
+      equipements: ["Pycnometre", "Etuve", "Balance (precision 0.01 g)", "Sechoir a air chaud"],
+      modeOperatoire: "Remplissage du pycnometre d'eau, ajout du sable, elimination de l'air, pesees successives pour determiner le volume reel des grains.",
+      criteres: "Masse specifique reelle generalement entre 2.5 et 2.7 g/cm3 pour les granulats courants.",
+      application: "Formulation des betons et enrobes (calcul des volumes absolus), dosage des materiaux."
+    },
+    { id: "g12", ref: "NM 10.1.150", title: "Friabilite des sables", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.150 FRAIBILITE SABLE.pdf",
+      objectif: "Evaluer la resistance a la fragmentation des sables par l'essai de friabilite.",
+      equipements: ["Cylindre de friabilite", "Charge de billes", "Tamis"],
+      modeOperatoire: "Rotation du cylindre contenant le sable et les billes, tamisage de l'echantillon apres essai.",
+      criteres: "Coefficient de friabilite : proportion de fines generees. FS < 40 pour sables de bonne qualite.",
+      application: "Qualification des sables de concassage pour beton et enrobes."
+    },
+    { id: "g13", ref: "NM 10.1.169", title: "Proprete superficielle des granulats", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.169 PROPRETE SUPERFICIELLE.pdf",
+      objectif: "Determiner la proprete superficielle des gravillons (proportion d'elements inferieurs a 0.5 mm).",
+      equipements: ["Tamis de 0.5 mm", "Bac de lavage", "Balance", "Etuve"],
+      modeOperatoire: "Lavage de l'echantillon sur le tamis de 0.5 mm, sechage, pesee de la fraction retenue, calcul de la proprete.",
+      criteres: "P = (masse initiale - masse apres lavage) / masse initiale x 100. P < 2% pour les gravillons a beton.",
+      application: "Controle de qualite des gravillons en carriere, critere de reception sur chantier."
+    },
+    { id: "g14", ref: "NM 10.1.273", title: "Masse volumique reelle des granulats", domain: "granulats", domainLabel: "Granulats", year: "", path: "NORMES GRANULATS/NM 10.1.273 GRANULATS-Masse volumique.pdf",
+      objectif: "Determiner la masse volumique reelle et le coefficient d'absorption d'eau des gravillons.",
+      equipements: ["Panier en grillage pour pesee hydrostatique", "Balance (precision 0.1 g)", "Etuve", "Bac d'eau"],
+      modeOperatoire: "Pesee a sec (Ms), pesee dans l'eau (Me), pesee saturee surface seche (Msss). MVR = Ms / (Msss - Me).",
+      criteres: "MVR entre 2.5 et 2.8 g/cm3 pour la plupart des granulats naturels. Absorption < 2% pour les granulats a beton.",
+      application: "Formulation des betons et enrobes, calcul des compositions de melange."
+    },
+
+    // ===================== LIANTS & BITUMES =====================
+    { id: "l01", ref: "NM 03.4.002", title: "Bitume pur - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.002  BIitume pur.pdf",
+      objectif: "Specifier les exigences du bitume pur pour usages routiers, classe par penetrabilite.",
+      equipements: [],
+      modeOperatoire: "Norme de specification : definition des grades de bitume (20/30, 35/50, 50/70, 70/100) selon la penetrabilite a 25 C.",
+      criteres: "Chaque grade a des limites de penetrabilite, de point de ramollissement (TBA), de resistance au durcissement (RTFOT).",
+      application: "Choix du grade de bitume selon le climat et le type de melange bitumineux."
+    },
+    { id: "l02", ref: "NM 03.4.029", title: "Emulsions de bitume - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.029 EMULSIONS- SPECIFICATIONS.pdf",
+      objectif: "Specifier les exigences des emulsions de bitume pour applications routieres.",
+      equipements: [],
+      modeOperatoire: "Norme de specification : classification des emulsions par vitesse de rupture (rapide, lente, sur-stabilisee), par teneur en bitume.",
+      criteres: "Teneur en bitume residuel, viscosite, homogeneite, adhesivite, indice de rupture.",
+      application: "Enduits superficiels, couches d'accrochage, graves-emulsion, enrobes coules a froid."
+    },
+    { id: "l03", ref: "NM 03.4.079", title: "Bitumes fluxes - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.079 BITUMES FLUXES -SPECIFICATIONS.pdf",
+      objectif: "Specifier les bitumes fluxes (dilues par un solvant) pour applications routieres.",
+      equipements: [],
+      modeOperatoire: "Classification par classes (0/1, 10/15, 150/250, 400/600, 800/1200) selon la viscosité.",
+      criteres: "Viscosité, point d'eclair, distillation, penetrabilite du residu.",
+      application: "Enduits superficiels, enrobes tiedes, couches de cure."
+    },
+    { id: "l04", ref: "NM 03.4.158", title: "Bitumes routiers - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.158-BITUMES - SPECIFICATIONS.pdf",
+      objectif: "Specifier les exigences des bitumes routiers selon les normes marocaines.",
+      equipements: [],
+      modeOperatoire: "Definition des classes de bitume selon la penetrabilite et le point de ramollissement bille et anneau.",
+      criteres: "Penetrabilite a 25 C, TBA, ductilite, perte de masse apres chauffage, solubilite.",
+      application: "Reference pour l'achat et la reception des bitumes routiers au Maroc."
+    },
+    { id: "l05", ref: "NM 03.4.190", title: "Bitumes durs - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.190- BITUMES DURS - SPECIFICATIONS.pdf",
+      objectif: "Specifier les bitumes durs (penetrabilite < 25) pour enrobes a module eleve.",
+      equipements: [],
+      modeOperatoire: "Classification des bitumes durs : grades 10/20 et 15/25.",
+      criteres: "Penetrabilite, TBA eleve (> 60 C), resistance au vieillissement.",
+      application: "Fabrication des EME et des BBME pour routes a fort trafic."
+    },
+    { id: "l06", ref: "NM 03.4.191", title: "Bitumes polymeres - Specifications", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM 03.4.191-BITUMES POLYMERES - SPECIFICATIONS.pdf",
+      objectif: "Specifier les bitumes modifies par des polymeres (SBS, EVA, etc.) pour usages routiers.",
+      equipements: [],
+      modeOperatoire: "Classification par penetrabilite et retour elastique. Essais de vieillissement et de ductilite.",
+      criteres: "Retour elastique > 50%, penetrabilite selon le grade, resistance au vieillissement accrue.",
+      application: "Enrobes hautes performances, ponts, zones de freinage, climats extremes."
+    },
+    { id: "l07", ref: "NM 03.4.078", title: "Classification des liants hydrauliques", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM.03.4.078 CLASSIF LIANTS HYDRO.pdf",
+      objectif: "Classifier les liants hydrauliques routiers (ciments, liants speciaux pour traitement de sols).",
+      equipements: [],
+      modeOperatoire: "Norme de classification et de denomination des liants hydrauliques pour usages routiers.",
+      criteres: "Classes de resistance, composition, domaines d'emploi.",
+      application: "Selection des liants pour le traitement des sols en place et les graves traitees aux liants hydrauliques."
+    },
+    { id: "l08", ref: "NM 03.4.164", title: "Bitumes - Terminologie", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES DE SPECIFICATION/NM.03.4.164 BITUME-TERMINOLOGIE.pdf",
+      objectif: "Definir les termes et definitions utilises dans le domaine des bitumes et liants hydrocarbones.",
+      equipements: [],
+      modeOperatoire: "Document de reference terminologique.",
+      criteres: "Norme de vocabulaire, pas de criteres numeriques.",
+      application: "Reference pour la redaction de normes, specifications et rapports sur les bitumes."
+    },
+    // ESSAIS SUR LIANTS
+    { id: "l09", ref: "NM 03.4.017", title: "Perte de masse des bitumes", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/03.4.017 PERTE DE MASSE.pdf",
+      objectif: "Determiner la perte de masse du bitume apres chauffage, indicateur du vieillissement.",
+      equipements: ["Etuve ventilee a 163 C", "Coupelles normalisees", "Balance (precision 0.001 g)"],
+      modeOperatoire: "Etalement de 50 g de bitume dans une coupelle, chauffage a 163 C pendant 5 heures, pesee apres refroidissement.",
+      criteres: "Perte de masse < 0.5% pour les bitumes routiers courants.",
+      application: "Evaluation de la susceptibilite au vieillissement du bitume, controle de qualite."
+    },
+    { id: "l10", ref: "NM 03.4.072", title: "Pouvoir regenerant des bitumes", domain: "liants", domainLabel: "Liants & Bitumes", year: "2008", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03 4 072 pouvoir re╠üge╠üdifiants -BA-2008.pdf",
+      objectif: "Evaluer le pouvoir regenerant des agents regenerants sur les bitumes vieillis.",
+      equipements: ["Appareil bille et anneau", "Presse", "Equipements de melange"],
+      modeOperatoire: "Melange du bitume vieilli avec l'agent regenerant, essais de penetrabilite et de TBA pour evaluer la restauration des proprietes.",
+      criteres: "Recuperation de la penetrabilite et du TBA vers les valeurs du bitume neuf.",
+      application: "Recyclage des enrobes bitumineux, utilisation d'agregats d'enrobes (AE)."
+    },
+    { id: "l11", ref: "NM 03.4.150", title: "Echantillonnage des bitumes", domain: "liants", domainLabel: "Liants & Bitumes", year: "2009", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03 4 150 2009 echantillonnage.pdf",
+      objectif: "Definir les methodes de prelevement representatif des bitumes et emulsions.",
+      equipements: ["Recipients de prelevement (propres, metalliques)", "Louche de prelevement"],
+      modeOperatoire: "Prelevement en 3 points (haut, milieu, bas de la citerne), homogeneisation, conditionnement.",
+      criteres: "Au moins 2 kg par echantillon. Identification et conservation a l'abri de la lumiere.",
+      application: "Prealable a tous les essais sur bitumes : controle de reception, suivi de production."
+    },
+    { id: "l12", ref: "NM 03.4.152", title: "Essai de penetrabilite des bitumes", domain: "liants", domainLabel: "Liants & Bitumes", year: "2009", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03 4 152 2009 pe╠üne╠ütrabilite╠ü.pdf",
+      objectif: "Mesurer la penetrabilite a l'aiguille du bitume a 25 C, essai de classification fondamental.",
+      equipements: ["Penetrometre normalise", "Aiguille normalisee (masse 100 g)", "Bain thermostate a 25.0 +/- 0.1 C", "Chronometre"],
+      modeOperatoire: "Conditionnement de l'echantillon a 25 C pendant 1.5 heure, application de l'aiguille sous une charge de 100 g pendant 5 secondes, lecture de la penetration en 1/10 mm.",
+      criteres: "Classification : 20/30, 35/50, 50/70, 70/100, 160/220 (en 1/10 mm).",
+      application: "Essai principal de classification des bitumes routiers, controle de reception."
+    },
+    { id: "l13", ref: "NM 03.4.154", title: "Teneur en eau des emulsions de bitume", domain: "liants", domainLabel: "Liants & Bitumes", year: "2009", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03 4 154 2009 teneur en eau des e╠ümulsions.pdf",
+      objectif: "Determiner la teneur en eau des emulsions de bitume par distillation ou evaporation.",
+      equipements: ["Appareil de distillation (Dean-Stark)", "Etuve", "Balance"],
+      modeOperatoire: "Distillation de l'emulsion, recueil de l'eau, pesee. Teneur en eau = masse d'eau / masse d'emulsion x 100.",
+      criteres: "Teneur en eau conforme a la specification de l'emulsion (generalement 30 a 40% pour les emulsions cationiques).",
+      application: "Controle de qualite des emulsions de bitume a la reception."
+    },
+    { id: "l14", ref: "NM 03.4.155", title: "Homogeneite des emulsions de bitume", domain: "liants", domainLabel: "Liants & Bitumes", year: "2009", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03 4 155 2009 homoge╠üne╠üite╠ü.pdf",
+      objectif: "Evaluer l'homogeneite des emulsions de bitume (absence de sedimentation ou de coalescence).",
+      equipements: ["Tamis de 0.5 mm", "Balance", "Recipient de prelevement"],
+      modeOperatoire: "Tamisage de l'emulsion a 0.5 mm, pesee du refus, calcul du pourcentage de refus.",
+      criteres: "Refus au tamis de 0.5 mm < 0.1% pour les emulsions conformes.",
+      application: "Controle de qualite a la reception, verification de l'etat de l'emulsion apres stockage."
+    },
+    { id: "l15", ref: "NM 03.4.067", title: "Indice de penetrabilite (IP) des bitumes", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03.4.067 INDICE PENETRABILITE.pdf",
+      objectif: "Calculer l'indice de penetrabilite qui traduit la susceptibilite thermique du bitume.",
+      equipements: ["Resultats de penetrabilite a 25 C et de TBA"],
+      modeOperatoire: "Calcul a partir de la formule IP = (20 - 500/A) / (1 + 50/A) ou A = log(pen25) / (TBA - 25). Ou utilisation de l'abaque normalisee.",
+      criteres: "IP entre -2 et +2 pour les bitumes routiers courants. IP < -2 : bitume tres susceptible. IP > +2 : bitume souffle ou modifie.",
+      application: "Choix du bitume selon le climat (temperature de service) et le type de melange."
+    },
+    { id: "l16", ref: "NM 03.4.173", title: "Indice de rupture des emulsions", domain: "liants", domainLabel: "Liants & Bitumes", year: "", path: "NORMES LIANTS ET BITUMES/NORMES ESSAIS/NM 03.4.173 INDICE DE RUPTURE.pdf",
+      objectif: "Determiner l'indice de rupture des emulsions cationiques de bitume.",
+      equipements: ["Fines siliceuses (passant a 0.2 mm)", "Balance", "Spatule", "Chronometre"],
+      modeOperatoire: "Ajout progressif de fines a l'emulsion sous malaxage, determination de la masse de fines necessaire pour provoquer la rupture.",
+      criteres: "IRE < 80 : rupture rapide. IRE 80-120 : rupture semi-rapide. IRE > 120 : rupture lente.",
+      application: "Selection de l'emulsion selon l'application : enduit superficiel (rapide), enrobe a froid (lente)."
+    },
+
+    // ===================== SOLS =====================
+    { id: "s01", ref: "NM 13.1.016", title: "Essai de cisaillement rectiligne", domain: "sols", domainLabel: "Sols", year: "", path: "NORMES SOLS/13[1].1.016 CISAILLEMENT RECTILIGNE.pdf",
+      objectif: "Determiner les parametres de resistance au cisaillement d'un sol (cohesion c et angle de frottement phi).",
+      equipements: ["Boite de cisaillement (60x60 mm ou 100x100 mm)", "Systeme de chargement normal", "Capteurs de deplacement", "Enregistreur de donnees"],
+      modeOperatoire: "Consolidation de l'echantillon sous la contrainte normale sigma, application du cisaillement a vitesse constante, mesure de la contrainte de cisaillement tau a la rupture.",
+      criteres: "Droite de Coulomb : tau = c + sigma * tan(phi). Determination de c et phi sur au moins 3 essais a des contraintes normales differentes.",
+      application: "Dimensionnement des fondations, stabilite des talus, calcul de la poussee des terres."
+    },
+    { id: "s02", ref: "NM 13.1.003", title: "Essai de compressibilite a l'oedometre", domain: "sols", domainLabel: "Sols", year: "1998", path: "NORMES SOLS/NM 13 1 003 compressibilite╠ü par palier a╠Ç l'oedome╠Çtre 1998.pdf",
+      objectif: "Determiner les caracteristiques de compressibilite d'un sol fin (indice de compression Cc, contrainte de preconsolidation sigma'p).",
+      equipements: ["Cellule oedometrique", "Systeme de chargement par paliers", "Comparateur de deplacement (precision 0.001 mm)"],
+      modeOperatoire: "Application de paliers de charge croissants (25, 50, 100, 200, 400, 800 kPa), maintien 24h par palier, mesure du tassement, decharge.",
+      criteres: "Tracage de la courbe e = f(log sigma'). Determination de Cc (pente de la droite vierge) et sigma'p (construction de Casagrande).",
+      application: "Calcul des tassements de fondations sur sols compressibles, dimensionnement des remblais sur sols mous."
+    },
+    { id: "s03", ref: "NM 13.1.008", title: "Analyse granulometrique des sols", domain: "sols", domainLabel: "Sols", year: "1999", path: "NORMES SOLS/NM 13 1 008 granulome╠ütrie des sols1999.pdf",
+      objectif: "Determiner la distribution granulometrique d'un sol par tamisage et sedimentometrie.",
+      equipements: ["Serie de tamis (80 mm a 0.080 mm)", "Tamiseuse", "Hydrometre (pour sedimentometrie)", "Eprouvette de 1000 mL", "Defloculant"],
+      modeOperatoire: "Tamisage par voie humide pour la fraction grossiere. Sedimentometrie (loi de Stokes) pour la fraction fine (< 80 microns).",
+      criteres: "Tracage de la courbe granulometrique complete. Determination du Cu (coefficient d'uniformite) et Cc (coefficient de courbure).",
+      application: "Classification des sols (GTR), identification geotechnique, choix des traitements."
+    },
+    { id: "s04", ref: "NM 13.1.010", title: "Teneur en eau des sols par etuvage", domain: "sols", domainLabel: "Sols", year: "1998", path: "NORMES SOLS/NM 13 1 010 teneur en eau des sols par etuvage1998.pdf",
+      objectif: "Determiner la teneur en eau d'un sol par sechage a l'etuve a 105 C.",
+      equipements: ["Etuve ventilee a 105 +/- 5 C", "Tares (recipients metalliques)", "Balance (precision 0.01 g)"],
+      modeOperatoire: "Pesee de l'echantillon humide (mh), sechage a 105 C pendant 24h minimum (jusqu'a masse constante), pesee a sec (ms). w = (mh - ms) / ms x 100.",
+      criteres: "La masse est consideree constante lorsque deux pesees successives a 4h d'intervalle ne different pas de plus de 0.1%.",
+      application: "Essai fondamental en geotechnique. La teneur en eau conditionne le comportement mecanique des sols (Proctor, CBR, limites d'Atterberg)."
+    },
+    { id: "s05", ref: "NM 13.1.021", title: "Essai de cisaillement direct a la boite", domain: "sols", domainLabel: "Sols", year: "1999", path: "NORMES SOLS/NM 13 1 021 1999 cisaillement direct.pdf",
+      objectif: "Determiner la resistance au cisaillement des sols par essai a la boite de cisaillement direct.",
+      equipements: ["Boite de Casagrande", "Systeme de chargement", "Capteurs de force et de deplacement"],
+      modeOperatoire: "Mise en place de l'echantillon, consolidation sous charge normale, cisaillement a vitesse constante (0.5 a 1 mm/min), mesure de tau en fonction du deplacement.",
+      criteres: "Courbe intrinseque : tau = c' + sigma' * tan(phi'). Au moins 3 contraintes normales differentes.",
+      application: "Calcul de la capacite portante des fondations, stabilite des pentes, dimensionnement des murs de soutenement."
+    },
+    { id: "s06", ref: "NM 13.1.007", title: "Limites d'Atterberg", domain: "sols", domainLabel: "Sols", year: "", path: "NORMES SOLS/NM 13.1.007 limites d'Atterberg.pdf",
+      objectif: "Determiner les limites de liquidite (wL) et de plasticite (wP) d'un sol fin, et calculer l'indice de plasticite (IP).",
+      equipements: ["Coupelle de Casagrande (ou cone de penetration - methode au cone)", "Outil a rainurer", "Plaque de roulage pour le rouleau de plasticite", "Etuve"],
+      modeOperatoire: "Limite de liquidite : tracer une rainure dans le sol humide, compter le nombre de chocs pour fermer la rainure sur 13 mm. wL = teneur en eau a 25 chocs. Limite de plasticite : rouler un boudin de sol de 3 mm de diametre, wP = teneur en eau a la fissuration.",
+      criteres: "IP = wL - wP. IP < 12 : sol peu plastique. 12 < IP < 25 : sol moyennement plastique. IP > 25 : sol tres plastique.",
+      application: "Classification des sols fins (diagramme de Casagrande), evaluation de la sensibilite a l'eau, aptitude au traitement."
+    },
+    { id: "s07", ref: "NM 13.1.023", title: "Essai Proctor normal et modifie", domain: "sols", domainLabel: "Sols", year: "", path: "NORMES SOLS/NM 13[1].1.023 PROCTOR.pdf",
+      objectif: "Determiner la teneur en eau optimale (wOPN) et la masse volumique seche maximale (gamma-d max) d'un sol par compactage.",
+      equipements: ["Moule Proctor (normal : diametre 101.6 mm, modifie : diametre 152 mm)", "Dame Proctor (normal : 2.49 kg, hauteur 305 mm / modifie : 4.54 kg, hauteur 457 mm)", "Etuve", "Balance"],
+      modeOperatoire: "Preparation de 5 a 6 echantillons a differentes teneurs en eau, compactage (Proctor normal : 3 couches de 25 coups / Proctor modifie : 5 couches de 55 coups), pesee, calcul de gamma-d.",
+      criteres: "Tracage de la courbe Proctor : gamma-d = f(w). Le sommet donne wOPN et gamma-d max. Objectif de compactage sur chantier : 95% ou 98.5% de l'OPN.",
+      application: "Dimensionnement du compactage des remblais, des assises de chaussee, des plateformes. Essai prealable a l'essai CBR."
+    }
+];
+
+// ===================================================================
+// DOMAIN DESCRIPTIONS
+// ===================================================================
+const DOMAINS = {
+    beton: {
+        label: "Beton",
+        description: "Essais sur beton frais et durci : compression, flexion, fendage, affaissement, carottage, ultrasons, eau de gachage.",
+        color: "#2980b9"
+    },
+    enrobes: {
+        label: "Enrobes",
+        description: "Essais et specifications des enrobes bitumineux : Marshall, Duriez, PCG, ornierage, fatigue, module, produits routiers.",
+        color: "#8e44ad"
+    },
+    granulats: {
+        label: "Granulats",
+        description: "Essais sur granulats : granulometrie, Los Angeles, Micro-Deval, equivalent de sable, bleu de methylene, forme.",
+        color: "#27ae60"
+    },
+    liants: {
+        label: "Liants & Bitumes",
+        description: "Specifications et essais sur bitumes et emulsions : penetrabilite, TBA, Duriez, vieillissement, rupture.",
+        color: "#e67e22"
+    },
+    sols: {
+        label: "Sols",
+        description: "Essais geotechniques : Proctor, Atterberg, granulometrie, cisaillement, oedometre, teneur en eau.",
+        color: "#c0392b"
+    },
+    autres: {
+        label: "Non classees",
+        description: "Normes marocaines supplementaires couvrant divers aspects du genie civil non classes dans les autres domaines.",
+        color: "#7f8c8d"
+    }
+};
+
+// ===================================================================
+// QUIZ DATA
+// ===================================================================
+const QUIZ_DATA = [
+    { domain: "beton", question: "Quelle est la duree standard de cure avant l'essai de resistance a la compression du beton ?", options: ["7 jours", "14 jours", "28 jours", "56 jours"], correct: 2, explanation: "La resistance caracteristique du beton (fck) est mesuree a 28 jours d'age sur des eprouvettes conservees dans l'eau a 20 C." },
+    { domain: "beton", question: "Quel est le nombre de coups de tige par couche dans l'essai d'affaissement au cone d'Abrams ?", options: ["15 coups", "20 coups", "25 coups", "30 coups"], correct: 2, explanation: "Le cone d'Abrams est rempli en 3 couches, chacune piquee 25 fois avec la tige normalisee." },
+    { domain: "beton", question: "Que mesure la vitesse de propagation du son dans le beton ?", options: ["La resistance en flexion", "L'homogeneite et la qualite du beton", "La teneur en eau", "Le retrait du beton"], correct: 1, explanation: "L'essai ultrasonique (NM 10.1.124) permet d'evaluer l'homogeneite du beton et de detecter d'eventuelles fissures internes. V > 4500 m/s indique un excellent beton." },
+    { domain: "beton", question: "Quelle est la teneur maximale en chlorures autorisee dans l'eau de gachage pour beton arme ?", options: ["250 mg/l", "500 mg/l", "1000 mg/l", "2000 mg/l"], correct: 1, explanation: "Selon NM 10.1.353, la teneur en chlorures de l'eau de gachage pour beton arme ne doit pas depasser 500 mg/l afin de prevenir la corrosion des armatures." },
+    { domain: "beton", question: "Dans l'essai de fendage (essai bresilien), comment est appliquee la charge ?", options: ["En compression axiale", "En flexion 4 points", "En compression diametrale", "En torsion"], correct: 2, explanation: "L'essai de fendage consiste a appliquer une charge de compression le long d'une generatrice du cylindre (compression diametrale), ce qui genere une contrainte de traction dans le plan de rupture." },
+    { domain: "beton", question: "Un beton de classe S3 presente un affaissement au cone d'Abrams de combien ?", options: ["10 a 40 mm", "50 a 90 mm", "100 a 150 mm", "160 a 210 mm"], correct: 2, explanation: "La classe S3 (tres plastique) correspond a un affaissement de 100 a 150 mm. S1 : 10-40 mm, S2 : 50-90 mm, S4 : 160-210 mm." },
+    { domain: "enrobes", question: "A quelle temperature est realise l'essai Marshall sur les eprouvettes d'enrobe ?", options: ["20 C", "40 C", "60 C", "80 C"], correct: 2, explanation: "L'essai Marshall se realise apres immersion des eprouvettes a 60 C pendant 30 a 40 minutes, simulant les conditions estivales les plus severes." },
+    { domain: "enrobes", question: "Que signifie un rapport r/R >= 0.70 dans l'essai Duriez ?", options: ["Bonne resistance a la compression", "Bonne tenue a l'eau", "Bonne resistance a la flexion", "Bonne macrotexture"], correct: 1, explanation: "Le rapport r/R compare la resistance apres immersion (r) a la resistance a sec (R). Un rapport >= 0.70 indique que l'enrobe conserve au moins 70% de sa resistance apres immersion, donc une bonne tenue a l'eau." },
+    { domain: "enrobes", question: "Quel essai utilise une presse a cisaillement giratoire ?", options: ["Essai Marshall", "Essai PCG", "Essai Duriez", "Essai d'ornierage"], correct: 1, explanation: "La PCG (Presse a Cisaillement Giratoire) est un essai de compactage qui simule le compactage sur chantier par application d'une pression avec un angle de giration." },
+    { domain: "enrobes", question: "Quel est le nombre de cycles de roulement standard pour l'essai d'ornierage ?", options: ["10 000 cycles", "20 000 cycles", "30 000 cycles", "50 000 cycles"], correct: 2, explanation: "L'essai d'ornierage standard est realise a 60 C avec 30 000 cycles de roulement. L'orniere est mesuree en pourcentage de l'epaisseur de la plaque." },
+    { domain: "enrobes", question: "Quel type d'enrobe est le plus utilise au Maroc pour les couches de roulement ?", options: ["EME", "BBTM", "BBSG", "BBDr"], correct: 2, explanation: "Le Beton Bitumineux Semi-Grenu (BBSG) est le type d'enrobe le plus couramment utilise au Maroc pour les couches de roulement sur routes nationales et autoroutes." },
+    { domain: "enrobes", question: "Quel est le module minimal a 15 C et 10 Hz pour un EME ?", options: ["5500 MPa", "9000 MPa", "12000 MPa", "14000 MPa"], correct: 3, explanation: "Un Enrobe a Module Eleve (EME) doit avoir un module de rigidite d'au moins 14 000 MPa a 15 C et 10 Hz, ce qui lui confere une excellente capacite structurelle." },
+    { domain: "granulats", question: "Que mesure l'essai Los Angeles ?", options: ["La resistance a l'usure", "La resistance a la fragmentation par chocs", "La proprete des granulats", "La forme des granulats"], correct: 1, explanation: "L'essai Los Angeles mesure la resistance a la fragmentation des granulats par chocs avec des boulets d'acier dans un cylindre rotatif (500 tours)." },
+    { domain: "granulats", question: "Un equivalent de sable ES = 40 indique un sable :", options: ["Tres propre", "Propre", "Legerement argileux", "Tres argileux"], correct: 2, explanation: "ES < 50 indique un sable legerement argileux. ES > 60 est necessaire pour un sable a beton de qualite. ES < 30 indique un sable tres argileux." },
+    { domain: "granulats", question: "Combien de tours fait le cylindre dans l'essai Micro-Deval ?", options: ["500 tours", "2 000 tours", "12 000 tours", "30 000 tours"], correct: 2, explanation: "L'essai Micro-Deval en presence d'eau dure 12 000 tours (soit 2 heures a 100 tr/min), ce qui simule l'usure par attrition des granulats en service." },
+    { domain: "granulats", question: "Quel essai utilise du bleu de methylene pour evaluer l'argilosite ?", options: ["L'equivalent de sable", "L'essai au bleu de methylene (VBS)", "L'essai Los Angeles", "La granulometrie"], correct: 1, explanation: "L'essai au bleu de methylene (NM 10.1.141) permet de quantifier la fraction argileuse en mesurant la capacite d'adsorption du bleu de methylene par les argiles." },
+    { domain: "granulats", question: "Le coefficient d'aplatissement d'un granulat doit etre inferieur a quelle valeur pour les routes ?", options: ["10%", "20%", "30%", "40%"], correct: 1, explanation: "Pour les granulats routiers, le coefficient d'aplatissement A doit etre inferieur a 20%. Les granulats plats reduisent la compacite et les performances mecaniques des enrobes." },
+    { domain: "liants", question: "Quelle est la duree de l'essai de penetrabilite du bitume a 25 C ?", options: ["3 secondes", "5 secondes", "10 secondes", "15 secondes"], correct: 1, explanation: "L'essai de penetrabilite consiste a mesurer l'enfoncement d'une aiguille normalisee sous une charge de 100 g pendant exactement 5 secondes a 25 C." },
+    { domain: "liants", question: "Un bitume de grade 50/70 signifie :", options: ["Resistance de 50 a 70 MPa", "Penetrabilite de 50 a 70 dixiemes de mm", "Temperature de ramollissement de 50 a 70 C", "Viscosite de 50 a 70 Pa.s"], correct: 1, explanation: "Le grade 50/70 signifie que la penetrabilite a 25 C de ce bitume est comprise entre 50 et 70 dixiemes de millimetre. Plus le chiffre est eleve, plus le bitume est mou." },
+    { domain: "liants", question: "Quel indice de rupture caracterise une emulsion a rupture rapide ?", options: ["IRE < 80", "IRE = 80-120", "IRE > 120", "IRE > 200"], correct: 0, explanation: "Une emulsion a rupture rapide a un IRE < 80, ce qui signifie qu'elle rompt vite au contact des granulats. Elle est utilisee pour les enduits superficiels." },
+    { domain: "sols", question: "Combien de couches et de coups par couche pour l'essai Proctor normal ?", options: ["3 couches de 25 coups", "5 couches de 25 coups", "3 couches de 55 coups", "5 couches de 55 coups"], correct: 0, explanation: "Le Proctor normal utilise 3 couches de 25 coups avec une dame de 2.49 kg. Le Proctor modifie utilise 5 couches de 55 coups avec une dame de 4.54 kg." },
+    { id: "quiz-s2", domain: "sols", question: "Qu'exprime l'indice de plasticite (IP) d'un sol ?", options: ["La resistance au cisaillement", "La plage de teneur en eau ou le sol est plastique", "Le tassement previsible", "La capacite portante"], correct: 1, explanation: "IP = wL - wP. Il represente l'etendue du domaine de plasticite du sol. Plus IP est eleve, plus le sol est plastique et sensible a l'eau." },
+    { domain: "sols", question: "Quelle est la temperature de sechage pour la determination de la teneur en eau des sols ?", options: ["80 C", "95 C", "105 C", "150 C"], correct: 2, explanation: "La norme NM 13.1.010 prescrit un sechage a 105 +/- 5 C jusqu'a masse constante (generalement 24 heures minimum)." },
+    { domain: "sols", question: "Quel essai fournit les parametres c (cohesion) et phi (angle de frottement) ?", options: ["Essai Proctor", "Essai oedometrique", "Essai de cisaillement direct", "Essai de granulometrie"], correct: 2, explanation: "L'essai de cisaillement direct a la boite de Casagrande permet de tracer la droite de Coulomb tau = c + sigma*tan(phi) et d'en deduire la cohesion et l'angle de frottement du sol." }
+];
+
+// ===================================================================
+// APP STATE
+// ===================================================================
+let currentPage = 'accueil';
+let currentQuizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizDomainFilter = 'all';
+let filteredQuiz = [];
+
+// ===================================================================
+// INITIALIZATION
+// ===================================================================
+function init() {
+    // Count norms per domain
+    const counts = {};
+    NORMS_DATA.forEach(n => {
+        counts[n.domain] = (counts[n.domain] || 0) + 1;
+    });
+    document.getElementById('totalClassified').textContent = NORMS_DATA.length;
+    document.getElementById('countBeton').textContent = counts.beton || 0;
+    document.getElementById('countEnrobes').textContent = counts.enrobes || 0;
+    document.getElementById('countGranulats').textContent = counts.granulats || 0;
+    document.getElementById('countLiants').textContent = counts.liants || 0;
+    document.getElementById('countSols').textContent = counts.sols || 0;
+    document.getElementById('countAutres').textContent = counts.autres || 0;
+
+    // Build home domain cards
+    buildDomainGrid();
+
+    // Build each domain page
+    ['beton','enrobes','granulats','liants','sols','autres'].forEach(d => {
+        const norms = NORMS_DATA.filter(n => n.domain === d);
+        buildNormsGrid(d, norms);
+        buildNormsTable(d, norms);
+    });
+
+    // Build quiz
+    buildQuizFilter();
+    startQuiz();
+}
+
+function buildDomainGrid() {
+    const grid = document.getElementById('domainGrid');
+    const counts = {};
+    NORMS_DATA.forEach(n => counts[n.domain] = (counts[n.domain] || 0) + 1);
+
+    Object.entries(DOMAINS).forEach(([key, domain]) => {
+        const card = document.createElement('div');
+        card.className = 'domain-card';
+        card.style.borderLeftColor = domain.color;
+        card.onclick = () => showPage(key);
+        card.innerHTML = `
+            <h3>${domain.label}</h3>
+            <div class="domain-count">${counts[key] || 0} normes</div>
+            <p>${domain.description}</p>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function buildNormsGrid(domain, norms) {
+    const grid = document.getElementById('grid-' + domain);
+    grid.innerHTML = '';
+    norms.forEach(norm => {
+        const card = document.createElement('div');
+        card.className = 'norm-card';
+        card.onclick = () => openFiche(norm);
+        card.innerHTML = `
+            <div class="norm-ref">${norm.ref}</div>
+            <div class="norm-title">${norm.title}</div>
+            <span class="norm-domain-tag" style="background: ${DOMAINS[norm.domain].color}20; color: ${DOMAINS[norm.domain].color}">${norm.domainLabel}${norm.year ? ' - ' + norm.year : ''}</span>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function buildNormsTable(domain, norms) {
+    const wrapper = document.getElementById('table-' + domain);
+    let html = '<table class="norms-table"><thead><tr><th>Reference</th><th>Titre</th><th>Annee</th></tr></thead><tbody>';
+    norms.forEach(norm => {
+        html += `<tr onclick="openFiche(NORMS_DATA.find(n=>n.id==='${norm.id}'))">
+            <td class="ref-cell">${norm.ref}</td>
+            <td>${norm.title}</td>
+            <td>${norm.year || '-'}</td>
+        </tr>`;
+    });
+    html += '</tbody></table>';
+    wrapper.innerHTML = html;
+}
+
+// ===================================================================
+// NAVIGATION
+// ===================================================================
+function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    const tabs = document.querySelectorAll('.nav-tab');
+    const pageMap = ['accueil','beton','enrobes','granulats','liants','sols','autres','quiz'];
+    const idx = pageMap.indexOf(page);
+    if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
+    currentPage = page;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchCount').textContent = '';
+    window.scrollTo(0, 0);
+}
+
+function toggleView(domain, view, btn) {
+    const grid = document.getElementById('grid-' + domain);
+    const table = document.getElementById('table-' + domain);
+    if (view === 'cards') {
+        grid.classList.remove('hidden');
+        table.classList.add('hidden');
+    } else {
+        grid.classList.add('hidden');
+        table.classList.remove('hidden');
+    }
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ===================================================================
+// SEARCH
+// ===================================================================
+function handleSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) {
+        if (currentPage === 'search') showPage('accueil');
+        document.getElementById('searchCount').textContent = '';
+        return;
+    }
+    const results = NORMS_DATA.filter(n =>
+        n.ref.toLowerCase().includes(q) ||
+        n.title.toLowerCase().includes(q) ||
+        n.domainLabel.toLowerCase().includes(q) ||
+        (n.objectif && n.objectif.toLowerCase().includes(q)) ||
+        (n.application && n.application.toLowerCase().includes(q))
+    );
+    document.getElementById('searchCount').textContent = results.length + ' resultat(s)';
+    document.getElementById('searchTitle').textContent = `Resultats pour "${query}" (${results.length})`;
+
+    const grid = document.getElementById('grid-search');
+    const empty = document.getElementById('searchEmpty');
+    grid.innerHTML = '';
+    if (results.length === 0) {
+        empty.style.display = 'block';
+    } else {
+        empty.style.display = 'none';
+        results.forEach(norm => {
+            const card = document.createElement('div');
+            card.className = 'norm-card';
+            card.onclick = () => openFiche(norm);
+            card.innerHTML = `
+                <div class="norm-ref">${norm.ref}</div>
+                <div class="norm-title">${norm.title}</div>
+                <span class="norm-domain-tag" style="background: ${DOMAINS[norm.domain].color}20; color: ${DOMAINS[norm.domain].color}">${norm.domainLabel}</span>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    // Show search page
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-search').classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    currentPage = 'search';
+}
+
+// ===================================================================
+// FICHE DETAIL
+// ===================================================================
+function openFiche(norm) {
+    document.getElementById('ficheRef').textContent = norm.ref;
+    document.getElementById('ficheTitle').textContent = norm.title;
+    document.getElementById('ficheDomain').textContent = norm.domainLabel + (norm.year ? ' | ' + norm.year : '');
+
+    let bodyHtml = '';
+
+    bodyHtml += `<div class="fiche-section"><h3>Objectif de la norme</h3><p>${norm.objectif || 'Information non disponible.'}</p></div>`;
+
+    if (norm.equipements && norm.equipements.length > 0) {
+        bodyHtml += `<div class="fiche-section"><h3>Equipements necessaires</h3><ul>${norm.equipements.map(e => '<li>' + e + '</li>').join('')}</ul></div>`;
+    }
+
+    if (norm.modeOperatoire) {
+        bodyHtml += `<div class="fiche-section"><h3>Mode operatoire</h3><p>${norm.modeOperatoire}</p></div>`;
+    }
+
+    if (norm.criteres) {
+        bodyHtml += `<div class="fiche-section"><h3>Criteres de conformite</h3><p>${norm.criteres}</p></div>`;
+    }
+
+    if (norm.application) {
+        bodyHtml += `<div class="fiche-section"><h3>Domaines d'application</h3><p>${norm.application}</p></div>`;
+    }
+
+    bodyHtml += `<div class="fiche-actions">
+        <button class="fiche-btn" onclick="openPDF('${norm.path}')">Consulter le PDF</button>
+        <button class="fiche-btn secondary" onclick="closeFiche()">Fermer</button>
+    </div>`;
+
+    document.getElementById('ficheBody').innerHTML = bodyHtml;
+    document.getElementById('ficheOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeFiche() {
+    document.getElementById('ficheOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeFicheOutside(event) {
+    if (event.target === document.getElementById('ficheOverlay')) closeFiche();
+}
+
+function openPDF(path) {
+    // Build relative URL-encoded path from index.html to the PDF
+    const rawPath = 'data/Normes Marocaines  Classe╠ües/' + path;
+    const encodedPath = rawPath.split('/').map(encodeURIComponent).join('/');
+    window.open(encodedPath, '_blank');
+}
+
+// ===================================================================
+// QUIZ
+// ===================================================================
+function buildQuizFilter() {
+    const container = document.getElementById('quizFilter');
+    const domains = [{key:'all', label:'Tous les domaines'}, ...Object.entries(DOMAINS).map(([k,v]) => ({key:k, label:v.label}))];
+    domains.forEach(d => {
+        const btn = document.createElement('button');
+        btn.textContent = d.label;
+        btn.className = d.key === 'all' ? 'active' : '';
+        btn.onclick = () => {
+            quizDomainFilter = d.key;
+            container.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            startQuiz();
+        };
+        container.appendChild(btn);
+    });
+}
+
+function startQuiz() {
+    if (quizDomainFilter === 'all') {
+        filteredQuiz = [...QUIZ_DATA];
+    } else {
+        filteredQuiz = QUIZ_DATA.filter(q => q.domain === quizDomainFilter);
+    }
+    // Shuffle
+    for (let i = filteredQuiz.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuiz[i], filteredQuiz[j]] = [filteredQuiz[j], filteredQuiz[i]];
+    }
+    // Limit to 10 questions
+    filteredQuiz = filteredQuiz.slice(0, 10);
+    currentQuizIndex = 0;
+    quizScore = 0;
+    renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+    const area = document.getElementById('quizArea');
+    if (currentQuizIndex >= filteredQuiz.length) {
+        // Show score
+        const pct = Math.round((quizScore / filteredQuiz.length) * 100);
+        let message = '';
+        if (pct >= 80) message = 'Excellent ! Vous maitrisez bien les normes.';
+        else if (pct >= 60) message = 'Bien ! Continuez a reviser les fiches pour progresser.';
+        else if (pct >= 40) message = 'Pas mal, mais il reste du travail. Consultez les fiches des normes.';
+        else message = 'Il faut reviser ! Parcourez les domaines et lisez les fiches pedagogiques.';
+        area.innerHTML = `
+            <div class="quiz-card quiz-score">
+                <h2>Resultats du quiz</h2>
+                <div class="score-number">${quizScore} / ${filteredQuiz.length}</div>
+                <p>${message}</p>
+                <div style="margin-top:24px;">
+                    <button class="fiche-btn" onclick="startQuiz()">Recommencer</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    const q = filteredQuiz[currentQuizIndex];
+    quizAnswered = false;
+    const pct = Math.round((currentQuizIndex / filteredQuiz.length) * 100);
+    area.innerHTML = `
+        <div class="quiz-card">
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+                <div class="quiz-progress-text">${currentQuizIndex + 1} / ${filteredQuiz.length}</div>
+            </div>
+            <div class="quiz-domain-tag" style="background: ${DOMAINS[q.domain].color}20; color: ${DOMAINS[q.domain].color}">${DOMAINS[q.domain].label}</div>
+            <div class="quiz-question">${q.question}</div>
+            <div class="quiz-options" id="quizOptions">
+                ${q.options.map((opt, i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`).join('')}
+            </div>
+            <div id="quizFeedback"></div>
+            <div class="quiz-next" id="quizNext" style="display:none;">
+                <button class="fiche-btn" onclick="nextQuizQuestion()">Question suivante</button>
+            </div>
+        </div>
+    `;
+}
+
+function answerQuiz(idx) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const q = filteredQuiz[currentQuizIndex];
+    const options = document.querySelectorAll('#quizOptions .quiz-option');
+    options.forEach((opt, i) => {
+        opt.classList.add('disabled');
+        if (i === q.correct) opt.classList.add('correct');
+        if (i === idx && i !== q.correct) opt.classList.add('wrong');
+    });
+    if (idx === q.correct) quizScore++;
+    document.getElementById('quizFeedback').innerHTML = `<div class="quiz-explanation"><strong>${idx === q.correct ? 'Bonne reponse !' : 'Mauvaise reponse.'}</strong> ${q.explanation}</div>`;
+    document.getElementById('quizNext').style.display = 'block';
+}
+
+function nextQuizQuestion() {
+    currentQuizIndex++;
+    renderQuizQuestion();
+}
+
+// Keyboard support
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeFiche();
+});
+
+// Init on load
+init();
+</script>
+
+</body>
+</html>
