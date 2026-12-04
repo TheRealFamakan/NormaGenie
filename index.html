@@ -576,6 +576,250 @@
             color: white;
         }
 
+        /* ===== ASSISTANT IA (RAG) ===== */
+        .rag-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .rag-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .rag-status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .rag-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #bdc3c7;
+        }
+        .rag-dot.online { background: var(--success); }
+        .rag-dot.offline { background: var(--danger); }
+        .rag-config-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            color: var(--primary);
+            font-family: inherit;
+            font-weight: 600;
+        }
+        .rag-config-toggle:hover { background: #eaf2f8; }
+        .rag-config-panel {
+            display: none;
+            background: #f8fbfe;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+        .rag-config-panel.open { display: block; }
+        .rag-config-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .rag-config-row input {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        .rag-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .rag-suggestion-btn {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 12px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .rag-suggestion-btn:hover {
+            border-color: var(--primary);
+            background: #eaf2f8;
+        }
+        .rag-chat-box {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            height: 520px;
+            overflow: hidden;
+        }
+        .rag-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .rag-msg {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .rag-msg.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .rag-msg.assistant {
+            align-self: flex-start;
+            background: #f4f7fa;
+            color: var(--text);
+            border: 1px solid #e4e9ef;
+            border-bottom-left-radius: 4px;
+        }
+        .rag-msg.assistant h3, .rag-msg.assistant h4 {
+            margin: 12px 0 6px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+        .rag-msg.assistant h4 { font-size: 14px; }
+        .rag-msg.assistant p { margin: 6px 0; }
+        .rag-msg.assistant ul, .rag-msg.assistant ol {
+            padding-left: 20px;
+            margin: 6px 0;
+        }
+        .rag-msg.assistant li { margin-bottom: 4px; }
+        .rag-msg.assistant code {
+            background: #e8eef4;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+        .rag-quote {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-left: 4px solid var(--accent);
+            background: #fef9e7;
+            border-radius: 0 6px 6px 0;
+            font-size: 13px;
+        }
+        .rag-table-wrap {
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .rag-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+        .rag-table th {
+            background: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 8px 10px;
+            font-weight: 600;
+        }
+        .rag-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .rag-table tr:last-child td { border-bottom: none; }
+        .rag-sources {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #dce3ea;
+        }
+        .rag-sources-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        .rag-sources-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .rag-source-chip {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: var(--primary);
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .rag-source-chip:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .rag-input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            background: #fafbfc;
+        }
+        .rag-input-area input {
+            flex: 1;
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        .rag-input-area input:focus { border-color: var(--primary-light); }
+        .rag-send-btn {
+            padding: 10px 22px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .rag-send-btn:hover { background: var(--accent-light); }
+        .rag-send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
         /* ===== PAGES VISIBILITY ===== */
         .page { display: none; }
         .page.active { display: block; }
@@ -649,6 +893,7 @@
         <button class="nav-tab" onclick="showPage('sols')">Sols <span class="tab-count" id="countSols">0</span></button>
         <button class="nav-tab" onclick="showPage('autres')">Non classees <span class="tab-count" id="countAutres">0</span></button>
         <button class="nav-tab" onclick="showPage('quiz')">Quiz</button>
+        <button class="nav-tab" onclick="showPage('assistant')">Assistant IA</button>
     </nav>
 </header>
 
@@ -794,6 +1039,49 @@
         <div class="quiz-container">
             <div class="quiz-filter" id="quizFilter"></div>
             <div id="quizArea"></div>
+        </div>
+    </div>
+
+    <!-- ASSISTANT IA (RAG) PAGE -->
+    <div class="page" id="page-assistant">
+        <div class="section-header">
+            <div>
+                <div class="breadcrumb"><a onclick="showPage('accueil')">Accueil</a> / Assistant IA</div>
+                <h2>Assistant IA NormaGenie (RAG)</h2>
+            </div>
+        </div>
+        <div class="rag-container">
+            <div class="rag-status-bar">
+                <div class="rag-status-indicator">
+                    <span class="rag-dot" id="ragDot"></span>
+                    <span id="ragStatusText">Verification du serveur RAG...</span>
+                </div>
+                <button class="rag-config-toggle" onclick="toggleRagConfig()">Configurer serveur API</button>
+            </div>
+            <div class="rag-config-panel" id="ragConfigPanel">
+                <div><strong>Adresse du serveur backend RAG :</strong> (en local : <code>http://localhost:5000</code>, ou URL Render/HuggingFace en production)</div>
+                <div class="rag-config-row">
+                    <input type="text" id="ragUrlInput" placeholder="http://localhost:5000">
+                    <button class="fiche-btn" onclick="saveRagUrl()">Enregistrer</button>
+                </div>
+            </div>
+            <div class="rag-suggestions">
+                <button class="rag-suggestion-btn" onclick="askSuggested(this.textContent)">Quels sont les criteres de conformite du beton selon NM 10.1.008 ?</button>
+                <button class="rag-suggestion-btn" onclick="askSuggested(this.textContent)">Comment realiser l'essai d'affaissement au cone d'Abrams ?</button>
+                <button class="rag-suggestion-btn" onclick="askSuggested(this.textContent)">Quelle est la difference entre Proctor normal et modifie ?</button>
+                <button class="rag-suggestion-btn" onclick="askSuggested(this.textContent)">A quoi sert l'essai Los Angeles sur les granulats ?</button>
+            </div>
+            <div class="rag-chat-box">
+                <div class="rag-messages" id="ragMessages">
+                    <div class="rag-msg assistant">
+                        Bonjour. Je suis l'assistant RAG de NormaGenie. Posez-moi une question sur les normes marocaines du genie civil : je recherche les passages pertinents dans les PDF et les fiches pedagogiques avant de vous repondre avec les sources exactes.
+                    </div>
+                </div>
+                <form class="rag-input-area" onsubmit="event.preventDefault(); sendRagQuestion();">
+                    <input type="text" id="ragInput" placeholder="Posez votre question sur une norme, un essai, un critere..." autocomplete="off">
+                    <button type="submit" class="rag-send-btn" id="ragSendBtn">Envoyer</button>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -1467,6 +1755,9 @@ function init() {
     // Build quiz
     buildQuizFilter();
     startQuiz();
+
+    // Check RAG backend status
+    initRag();
 }
 
 function buildDomainGrid() {
@@ -1526,7 +1817,7 @@ function showPage(page) {
     document.getElementById('page-' + page).classList.add('active');
     document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
     const tabs = document.querySelectorAll('.nav-tab');
-    const pageMap = ['accueil','beton','enrobes','granulats','liants','sols','autres','quiz'];
+    const pageMap = ['accueil','beton','enrobes','granulats','liants','sols','autres','quiz','assistant'];
     const idx = pageMap.indexOf(page);
     if (idx >= 0 && tabs[idx]) tabs[idx].classList.add('active');
     currentPage = page;
@@ -1756,6 +2047,239 @@ function nextQuizQuestion() {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeFiche();
 });
+
+// ===================================================================
+// ASSISTANT IA (RAG)
+// ===================================================================
+// Remplacez cette URL par l'URL de votre serveur Render/Railway une fois deploye en ligne
+const DEFAULT_REMOTE_RAG_URL = '';
+let ragHistory = [];
+
+function getRagBaseUrl() {
+    const saved = localStorage.getItem('normagenie_rag_url');
+    if (saved) return saved.replace(/\/+$/, '');
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        return window.location.origin;
+    }
+    if (DEFAULT_REMOTE_RAG_URL) {
+        return DEFAULT_REMOTE_RAG_URL.replace(/\/+$/, '');
+    }
+    return 'http://localhost:5000';
+}
+
+function initRag() {
+    const input = document.getElementById('ragUrlInput');
+    if (input) input.value = getRagBaseUrl();
+    checkRagStatus();
+}
+
+function toggleRagConfig() {
+    document.getElementById('ragConfigPanel').classList.toggle('open');
+}
+
+function saveRagUrl() {
+    const val = document.getElementById('ragUrlInput').value.trim().replace(/\/+$/, '');
+    if (val) {
+        localStorage.setItem('normagenie_rag_url', val);
+    } else {
+        localStorage.removeItem('normagenie_rag_url');
+    }
+    document.getElementById('ragConfigPanel').classList.remove('open');
+    checkRagStatus();
+}
+
+async function checkRagStatus() {
+    const dot = document.getElementById('ragDot');
+    const txt = document.getElementById('ragStatusText');
+    const baseUrl = getRagBaseUrl();
+    try {
+        const res = await fetch(baseUrl + '/health', { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        dot.className = 'rag-dot online';
+        txt.textContent = `Serveur RAG connecte (${data.chunks} extraits indexes | modele : ${data.model})`;
+    } catch (err) {
+        dot.className = 'rag-dot offline';
+        txt.textContent = `Serveur RAG hors ligne (${baseUrl}) - Lancez "python app.py" en local ou configurez l'URL du serveur.`;
+    }
+}
+
+function askSuggested(text) {
+    document.getElementById('ragInput').value = text;
+    sendRagQuestion();
+}
+
+function escapeHtml(str) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function formatInlineMarkdown(raw) {
+    let s = escapeHtml(raw);
+    // Restaurer uniquement les balises de mise en forme inoffensives
+    s = s.replace(/&lt;(\/?(?:sub|sup|b|strong|i|em))&gt;/gi, '<$1>');
+    s = s.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+    // Code inline, gras, italique
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*]+?)\*(?!\*)/g, '$1<em>$2</em>');
+    return s;
+}
+
+function formatRagAnswer(text) {
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    let out = [];
+    let i = 0;
+
+    while (i < lines.length) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // Ligne vide
+        if (!trimmed) {
+            i++;
+            continue;
+        }
+
+        // Tableau Markdown (| ... | suivi de |---|)
+        if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|\s*[-:]+/.test(lines[i + 1].trim())) {
+            const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            const headers = parseRow(trimmed);
+            i += 2; // sauter entete et separateur
+            let rowsHtml = '';
+            while (i < lines.length && lines[i].trim().startsWith('|')) {
+                const cells = parseRow(lines[i]);
+                rowsHtml += '<tr>' + cells.map(c => `<td>${formatInlineMarkdown(c)}</td>`).join('') + '</tr>';
+                i++;
+            }
+            const headHtml = '<tr>' + headers.map(h => `<th>${formatInlineMarkdown(h)}</th>`).join('') + '</tr>';
+            out.push(`<div class="rag-table-wrap"><table class="rag-table"><thead>${headHtml}</thead><tbody>${rowsHtml}</tbody></table></div>`);
+            continue;
+        }
+
+        // Titres (###, ##, #)
+        const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (headingMatch) {
+            const tag = headingMatch[1].length <= 2 ? 'h3' : 'h4';
+            out.push(`<${tag}>${formatInlineMarkdown(headingMatch[2])}</${tag}>`);
+            i++;
+            continue;
+        }
+
+        // Citation (>)
+        if (trimmed.startsWith('>')) {
+            const quoteLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+                quoteLines.push(formatInlineMarkdown(lines[i].trim().replace(/^>\s?/, '')));
+                i++;
+            }
+            out.push(`<div class="rag-quote">${quoteLines.join('<br>')}</div>`);
+            continue;
+        }
+
+        // Liste a puces (- ou *)
+        if (/^[-*]\s+/.test(trimmed)) {
+            let items = [];
+            while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+                items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^[-*]\s+/, ''))}</li>`);
+                i++;
+            }
+            out.push(`<ul>${items.join('')}</ul>`);
+            continue;
+        }
+
+        // Liste numerotee (1. )
+        if (/^\d+\.\s+/.test(trimmed)) {
+            let items = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+                items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+                i++;
+            }
+            out.push(`<ol>${items.join('')}</ol>`);
+            continue;
+        }
+
+        // Paragraphe normal
+        out.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
+        i++;
+    }
+
+    return out.join('');
+}
+
+function appendRagMessage(role, content, sources) {
+    const container = document.getElementById('ragMessages');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'rag-msg ' + role;
+
+    if (role === 'user') {
+        msgDiv.textContent = content;
+    } else {
+        msgDiv.innerHTML = formatRagAnswer(content);
+        if (sources && sources.length > 0) {
+            const srcWrap = document.createElement('div');
+            srcWrap.className = 'rag-sources';
+            srcWrap.innerHTML = '<div class="rag-sources-title">Sources consultees :</div>';
+            const list = document.createElement('div');
+            list.className = 'rag-sources-list';
+            sources.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'rag-source-chip';
+                btn.textContent = `${s.ref} (${s.page})`;
+                btn.title = `${s.title} - Cliquer pour ouvrir le PDF`;
+                btn.onclick = () => openPDF(s.path);
+                list.appendChild(btn);
+            });
+            srcWrap.appendChild(list);
+            msgDiv.appendChild(srcWrap);
+        }
+    }
+
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+    return msgDiv;
+}
+
+async function sendRagQuestion() {
+    const input = document.getElementById('ragInput');
+    const btn = document.getElementById('ragSendBtn');
+    const question = input.value.trim();
+    if (!question) return;
+
+    input.value = '';
+    input.disabled = true;
+    btn.disabled = true;
+
+    appendRagMessage('user', question);
+    const loadingMsg = appendRagMessage('assistant', 'Recherche dans les normes et generation de la reponse...');
+
+    try {
+        const res = await fetch(getRagBaseUrl() + '/api/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question, history: ragHistory })
+        });
+        const data = await res.json();
+        loadingMsg.remove();
+
+        if (!res.ok || data.error) {
+            appendRagMessage('assistant', 'Erreur : ' + (data.error || 'Impossible de joindre le serveur RAG.'));
+        } else {
+            appendRagMessage('assistant', data.answer, data.sources);
+            ragHistory.push({ role: 'user', content: question });
+            ragHistory.push({ role: 'assistant', content: data.answer });
+        }
+    } catch (err) {
+        loadingMsg.remove();
+        appendRagMessage('assistant', 'Impossible de joindre le serveur RAG. Verifiez que "python app.py" est lance ou que l\'URL configuree est correcte.');
+    } finally {
+        input.disabled = false;
+        btn.disabled = false;
+        input.focus();
+    }
+}
 
 // Init on load
 init();
